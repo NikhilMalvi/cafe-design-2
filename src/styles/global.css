@@ -1646,10 +1646,11 @@ a:hover {
 .direct-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-6) var(--space-28);
-  padding-block: var(--space-14);
+  min-height: 52px;
+  padding-block: 6px;
   border-bottom: 1px solid var(--color-line);
 }
 

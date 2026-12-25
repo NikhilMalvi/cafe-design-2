@@ -25,9 +25,9 @@ npm run build
 npm run preview
 ```
 
-## Replacing placeholders
+## Replacing demo data
 
-All cafe details live in `src/data/cafe.ts`:
+`src/data/cafe.ts` is currently filled with fictional demo data (`Alder`, Indiranagar, Bengaluru, `₹` prices, `.example` email/Instagram, placeholder phone/WhatsApp) so the full site can be previewed cleanly. Replace it with confirmed real details before launching:
 
 - `name`, `headline`, `tagline`, `cityPlaceholder`, `address`
 - `timeZone` (IANA string, activates live open/closed footer status and cafe-timezone highlighting)

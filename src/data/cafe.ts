@@ -27,7 +27,7 @@ export interface MenuItem {
   name: string;
   description?: string;
   price: string;
-  /** Optional diet or allergen note in plain words — add only when verified by the cafe */
+  /** Optional diet or allergen note in plain words — keep accurate before publishing */
   dietNote?: string;
   /** Marks the 3 items featured on Home */
   houseFavourite?: boolean;
@@ -75,57 +75,47 @@ export interface FaqEntry {
 
 /**
  * Single source of truth for all cafe details.
- * Empty essentials render as short, clearly marked placeholders.
- * Optional items (diet/allergen notes, timeline dates, FAQs, footer Instagram)
- * stay omitted until real values are entered here.
- * Never invent prices, allergens, reviews, history, or awards.
+ * Currently populated with fictional DEMO data for previewing the live layout.
+ * Replace every field (and the sample photos in src/assets/images/) with
+ * real, verified cafe details before publishing.
  */
 export const cafe = {
-  // Essentials — replace bracketed placeholders with confirmed cafe details
-  name: '[Cafe name]',
-  headline: '[Cafe name], on the corner',
-  tagline: '[One line on what makes this cafe worth visiting.]',
-  cityPlaceholder: '[City]',
-  /** IANA time zone once confirmed, e.g. "Europe/London" or "Asia/Kolkata" */
-  timeZone: null as string | null,
-  timeZonePlaceholder: '[Time zone]',
+  name: 'Alder',
+  headline: 'Coffee, bread, and morning light',
+  tagline: 'An independent coffee room and morning bakery on 12th Main, Indiranagar.',
+  cityPlaceholder: 'Bengaluru, IST',
+  timeZone: 'Asia/Kolkata' as string | null,
+  timeZonePlaceholder: 'Asia/Kolkata',
 
-  address: '[Street address, City]',
-  /** Full Google Maps URL once confirmed */
-  mapsUrl: '',
+  address: '14, 12th Main Road, Indiranagar, Bengaluru 560038',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=12th+Main+Road+Indiranagar+Bengaluru',
 
-  phone: '',
-  phonePlaceholder: '[Phone number]',
-  /** WhatsApp number with country code, e.g. "919876543210" */
-  whatsappNumber: '',
-  whatsappPlaceholder: '[WhatsApp number]',
-  email: '',
-  emailPlaceholder: '[Email address]',
+  // Fictional demo contact details (.example domain per RFC 2606)
+  phone: '+91 80 0000 0142',
+  phonePlaceholder: '+91 80 0000 0142',
+  whatsappNumber: '918000000142',
+  whatsappPlaceholder: '+91 80 0000 0142',
+  email: 'hello@aldercafe.example',
+  emailPlaceholder: 'hello@aldercafe.example',
 
-  // Optional — footer hides Instagram until instagramUrl is set
-  instagramUrl: '',
-  instagramHandle: '',
-  instagramPlaceholder: '[Instagram link]',
+  instagramUrl: 'https://instagram.com/aldercafe.example',
+  instagramHandle: '@aldercafe.example',
+  instagramPlaceholder: '@aldercafe.example',
 
-  currencyNote: 'Sample menu layout. Final items, prices, and currency to be added.',
-  menuNotice: '[Currency]',
-  galleryNotice: 'Sample photographs shown until photos of the cafe are added.',
+  currencyNote: 'All prices are in Indian rupees (₹), inclusive of tax.',
+  menuNotice: 'Menu prices in ₹',
+  galleryNotice: 'Inside the room, across the counter, and out on the pavement.',
 
-  /**
-   * 24-hour "HH:MM" open/close strings (or closed: true).
-   * Setting open/close and timeZone activates live status and booking time checks.
-   */
   hours: [
-    { day: 'Monday', dayIndex: 1, open: null, close: null, placeholderLabel: '[Hours]' },
-    { day: 'Tuesday', dayIndex: 2, open: null, close: null, placeholderLabel: '[Hours]' },
-    { day: 'Wednesday', dayIndex: 3, open: null, close: null, placeholderLabel: '[Hours]' },
-    { day: 'Thursday', dayIndex: 4, open: null, close: null, placeholderLabel: '[Hours]' },
-    { day: 'Friday', dayIndex: 5, open: null, close: null, placeholderLabel: '[Hours]' },
-    { day: 'Saturday', dayIndex: 6, open: null, close: null, placeholderLabel: '[Hours]' },
-    { day: 'Sunday', dayIndex: 0, open: null, close: null, placeholderLabel: '[Hours]' },
+    { day: 'Monday', dayIndex: 1, open: null, close: null, closed: true },
+    { day: 'Tuesday', dayIndex: 2, open: '08:00', close: '19:00' },
+    { day: 'Wednesday', dayIndex: 3, open: '08:00', close: '19:00' },
+    { day: 'Thursday', dayIndex: 4, open: '08:00', close: '19:00' },
+    { day: 'Friday', dayIndex: 5, open: '08:00', close: '19:00' },
+    { day: 'Saturday', dayIndex: 6, open: '08:30', close: '20:00' },
+    { day: 'Sunday', dayIndex: 0, open: '08:30', close: '20:00' },
   ] as OpeningDay[],
 
-  /** Text-free daylight room photograph for the edge-to-edge Home hero */
   heroImage: {
     src: insideWindow,
     alt: 'Round wooden cafe table by glass windows with French press coffee pot, ceramic cups, and terracotta plant in daylight',
@@ -135,7 +125,7 @@ export const cafe = {
   } satisfies PhotoAsset,
 
   aboutPreview: {
-    text: '[Two short sentences introducing the cafe, the people who run it, and the pace of the room.]',
+    text: 'Run by Ananya Rao and Kabir Mehta on 12th Main. Small-batch espresso, hand-poured filter coffee, and sourdough baked before the doors open.',
     photo: {
       src: insideBar,
       alt: 'Espresso counter with wooden drawers, warm pendant bulbs, and shelves of cups behind the bar',
@@ -145,10 +135,6 @@ export const cafe = {
     },
   },
 
-  /**
-   * Replace sample names, descriptions, and [Price] placeholders.
-   * Add dietNote only where verified by the cafe (plain words, no invented tags).
-   */
   menu: [
     {
       id: 'coffee',
@@ -162,10 +148,11 @@ export const cafe = {
       },
       items: [
         {
-          id: 'house-favourite-1',
-          name: '[House favourite 1]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'flat-white',
+          name: 'Flat white',
+          description: 'Double espresso with lightly textured whole milk.',
+          price: '₹240',
+          dietNote: 'Contains dairy; oat milk available',
           houseFavourite: true,
           favouritePhoto: {
             src: favSlateCups,
@@ -176,10 +163,10 @@ export const cafe = {
           },
         },
         {
-          id: 'house-favourite-2',
-          name: '[House favourite 2]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'hand-poured-filter',
+          name: 'Hand-poured filter',
+          description: 'Washed single origin brewed to order through paper.',
+          price: '₹260',
           houseFavourite: true,
           favouritePhoto: {
             src: favPourover,
@@ -190,16 +177,30 @@ export const cafe = {
           },
         },
         {
-          id: 'coffee-item-3',
-          name: '[Menu item]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'double-espresso',
+          name: 'Double espresso',
+          description: 'Short 40 ml extraction from our house medium roast.',
+          price: '₹180',
         },
         {
-          id: 'coffee-item-4',
-          name: '[Menu item]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'long-black',
+          name: 'Long black',
+          description: 'Double espresso lengthened over hot filtered water.',
+          price: '₹200',
+        },
+        {
+          id: 'cortado',
+          name: 'Cortado',
+          description: 'Double espresso balanced with a short pour of warm milk.',
+          price: '₹220',
+          dietNote: 'Contains dairy',
+        },
+        {
+          id: 'cappuccino',
+          name: 'Cappuccino',
+          description: 'Equal parts espresso, steamed milk, and soft microfoam.',
+          price: '₹240',
+          dietNote: 'Contains dairy',
         },
       ],
     },
@@ -215,22 +216,35 @@ export const cafe = {
       },
       items: [
         {
-          id: 'cold-item-1',
-          name: '[Menu item]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'iced-latte',
+          name: 'Iced latte',
+          description: 'Double espresso poured over ice and chilled milk.',
+          price: '₹260',
+          dietNote: 'Contains dairy',
         },
         {
-          id: 'cold-item-2',
-          name: '[Menu item]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'cold-brew',
+          name: 'Cold brew',
+          description: 'Coarse-ground beans steeped cold for 16 hours and served black over ice.',
+          price: '₹250',
         },
         {
-          id: 'cold-item-3',
-          name: '[Menu item]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'iced-pour-over',
+          name: 'Iced pour-over',
+          description: 'Bright filter coffee brewed directly onto ice to keep aromatics intact.',
+          price: '₹270',
+        },
+        {
+          id: 'darjeeling-tea',
+          name: 'Whole-leaf Darjeeling',
+          description: 'First-flush black tea steeped loose in a glass pot.',
+          price: '₹210',
+        },
+        {
+          id: 'ginger-mint-tea',
+          name: 'Mint and ginger infusion',
+          description: 'Caffeine-free steep with crushed ginger and garden mint.',
+          price: '₹190',
         },
       ],
     },
@@ -246,10 +260,11 @@ export const cafe = {
       },
       items: [
         {
-          id: 'house-favourite-3',
-          name: '[House favourite 3]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'butter-croissant',
+          name: 'Butter croissant',
+          description: 'Laminated over three days and baked each morning until crisp.',
+          price: '₹210',
+          dietNote: 'Contains gluten and dairy',
           houseFavourite: true,
           favouritePhoto: {
             src: favCroissant,
@@ -260,16 +275,25 @@ export const cafe = {
           },
         },
         {
-          id: 'bakery-item-2',
-          name: '[Menu item]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'cardamom-knot',
+          name: 'Cardamom knot',
+          description: 'Soft enriched dough twisted with freshly cracked green cardamom.',
+          price: '₹220',
+          dietNote: 'Contains gluten, dairy, and egg',
         },
         {
-          id: 'bakery-item-3',
-          name: '[Menu item]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'sourdough-slice',
+          name: 'Sourdough toast and butter',
+          description: 'Thick toasted country slice with cultured butter and seasonal jam.',
+          price: '₹230',
+          dietNote: 'Contains gluten and dairy',
+        },
+        {
+          id: 'banana-walnut-cake',
+          name: 'Banana walnut cake',
+          description: 'Loaf slice made with ripe banana, brown sugar, and toasted walnuts.',
+          price: '₹240',
+          dietNote: 'Contains gluten, egg, dairy, and tree nuts',
         },
       ],
     },
@@ -285,34 +309,44 @@ export const cafe = {
       },
       items: [
         {
-          id: 'plate-item-1',
-          name: '[Menu item]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'avocado-egg-toast',
+          name: 'Avocado and egg on sourdough',
+          description: 'Crushed avocado, fried egg, and chilli flakes on toasted country bread.',
+          price: '₹380',
+          dietNote: 'Contains gluten and egg',
         },
         {
-          id: 'plate-item-2',
-          name: '[Menu item]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'ricotta-fig-toast',
+          name: 'Whipped ricotta toast',
+          description: 'House ricotta, sliced figs, black pepper, and olive oil on sourdough.',
+          price: '₹390',
+          dietNote: 'Contains gluten and dairy',
         },
         {
-          id: 'plate-item-3',
-          name: '[Menu item]',
-          description: '[Short description]',
-          price: '[Price]',
+          id: 'tomato-soup',
+          name: 'Roasted tomato soup',
+          description: 'Slow-roasted tomato and herb soup served hot with toasted sourdough.',
+          price: '₹340',
+          dietNote: 'Contains gluten',
+        },
+        {
+          id: 'soft-boiled-eggs',
+          name: 'Soft-boiled eggs and soldiers',
+          description: 'Two six-minute eggs with flaky salt and buttered toast strips.',
+          price: '₹290',
+          dietNote: 'Contains gluten, egg, and dairy',
         },
       ],
     },
   ] as MenuCategory[],
 
   about: {
-    intro: '[One sentence introducing the cafe and the street it sits on.]',
+    intro: 'A daylight coffee room and morning bakery on 12th Main, built for unhurried mornings.',
     storyBlocks: [
       {
         id: 'story-1',
-        heading: '[Story heading]',
-        body: '[Short paragraph about how the cafe came together. Replace with real details only.]',
+        heading: 'Built around a long timber bar',
+        body: 'When we took over the narrow ground-floor space off 12th Main, the first decision was to strip back the false ceiling and bring in the daylight. Everything inside stays plain: pale oak tables, white-painted brick, and stoneware thrown a few streets away.',
         photo: {
           src: insideBar,
           alt: 'Espresso counter with wooden drawers, warm pendant bulbs, and shelves behind the machine',
@@ -322,8 +356,8 @@ export const cafe = {
       },
       {
         id: 'story-2',
-        heading: '[Story heading]',
-        body: '[Short paragraph about the room, seating, light, and daily pace visitors can expect.]',
+        heading: 'Morning coffee, afternoon quiet',
+        body: 'Doors open at eight for early walkers, reading, and takeaway cups. By mid-morning the long tables fill with neighbours sharing sourdough and filter pots, and by four the room settles into a softer pace until close.',
         photo: {
           src: insideTables,
           alt: 'Long wooden tables beside tall windows inside a daylight cafe',
@@ -332,10 +366,16 @@ export const cafe = {
         },
       },
     ] as StoryBlock[],
-    people: '[Who runs the cafe.]',
-    special: '[What makes it different — e.g. roasting, baking schedule, seating, or Wi-Fi.]',
-    /** Add timeline entries only when real dates are confirmed. */
-    timeline: [] as TimelineEntry[],
+    people:
+      'Alder is run by Ananya Rao, who leads the coffee bar and roasting schedule, and Kabir Mehta, who oversees the morning bakery and kitchen. Most weekdays you will find both behind the counter.',
+    special:
+      'We roast small batches once a week, bake every croissant and sourdough loaf before opening, and keep the room free of loud music. Free Wi-Fi runs along the back oak table, while front window seats stay laptop-free on weekends.',
+    timeline: [
+      { date: '2022', text: 'First weekend pour-over bar hosted inside a neighbouring bookshop.' },
+      { date: '2023', text: 'Signed the lease on 12th Main and fitted out the timber bar and windows.' },
+      { date: '2024', text: 'Opened Alder with espresso, filter coffee, and a short morning bake.' },
+      { date: '2025', text: 'Added a dedicated bread oven and weekend small-plates service.' },
+    ] as TimelineEntry[],
   },
 
   galleryGroups: [
@@ -473,12 +513,31 @@ export const cafe = {
     },
   ] as GalleryGroup[],
 
-  /**
-   * Common questions — populate only with verified answers
-   * (Wi-Fi, parking, group seating, pets, payment methods).
-   * Omitted cleanly while empty.
-   */
-  faqs: [] as FaqEntry[],
+  faqs: [
+    {
+      question: 'Do you have Wi-Fi and power sockets?',
+      answer:
+        'Yes. Free Wi-Fi and wall sockets sit along the back oak bench. On Saturdays and Sundays we keep the front window tables laptop-free.',
+    },
+    {
+      question: 'Is there parking nearby?',
+      answer:
+        'Street parking is available along the side lane off 12th Main. Two-wheeler bays sit beside the corner entrance.',
+    },
+    {
+      question: 'Can we book for a small celebration or group?',
+      answer:
+        'Yes. Tables for up to eight guests can be requested using the form above. For groups between nine and twenty, call or email us a couple of days ahead.',
+    },
+    {
+      question: 'Are pets welcome?',
+      answer: 'Well-behaved dogs on a lead are welcome at the outdoor tables along the pavement.',
+    },
+    {
+      question: 'Which payment methods do you accept?',
+      answer: 'We accept UPI, debit and credit cards, and cash at the counter.',
+    },
+  ] as FaqEntry[],
 };
 
 export interface HouseFavouriteCard {
