@@ -13,7 +13,12 @@ export function Footer() {
 
   return (
     <footer className="site-footer surface-espresso">
-      <div className="container">
+      {/* Subtle oversized brand wordmark positioned behind the Visit column */}
+      <span className="footer-watermark" aria-hidden="true">
+        {cafe.name}
+      </span>
+
+      <div className="container footer-inner">
         {/* Top invitation band */}
         <div className="footer-top-band">
           <div className="footer-top-copy">
@@ -32,16 +37,16 @@ export function Footer() {
           </div>
 
           <div className="footer-top-actions">
-            <Link to="/contact#book" className="btn btn-amber">
+            <Link to="/contact#book" className="btn btn-cream">
               Book a table
             </Link>
-            <Link to="/menu" className="footer-link">
+            <Link to="/menu" className="footer-nav-link">
               See the menu
             </Link>
           </div>
         </div>
 
-        {/* Modern 3-column utility directory */}
+        {/* 3-column utility directory sitting over the watermark */}
         <div className="footer-directory">
           <div className="footer-col">
             <h3 className="footer-heading">Visit</h3>
@@ -50,7 +55,7 @@ export function Footer() {
             <div className="footer-link-row">
               {cafe.mapsUrl ? (
                 <a
-                  className="footer-link"
+                  className="footer-nav-link"
                   href={cafe.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -59,7 +64,7 @@ export function Footer() {
                   <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
                 </a>
               ) : (
-                <Link className="footer-link" to="/contact#directions">
+                <Link className="footer-nav-link" to="/contact#directions">
                   Get directions
                 </Link>
               )}
@@ -72,7 +77,7 @@ export function Footer() {
               <li>
                 {cafe.phone ? (
                   <a
-                    className="footer-link tabular"
+                    className="footer-nav-link tabular"
                     href={`tel:${cafe.phone.replace(/\s+/g, '')}`}
                   >
                     {cafe.phone}
@@ -83,7 +88,7 @@ export function Footer() {
               </li>
               {cafe.email && (
                 <li>
-                  <a className="footer-link" href={`mailto:${cafe.email}`}>
+                  <a className="footer-nav-link" href={`mailto:${cafe.email}`}>
                     {cafe.email}
                   </a>
                 </li>
@@ -91,7 +96,7 @@ export function Footer() {
               {cafe.instagramUrl && (
                 <li>
                   <a
-                    className="footer-link"
+                    className="footer-nav-link"
                     href={cafe.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -109,32 +114,32 @@ export function Footer() {
             <h3 className="footer-heading">Explore</h3>
             <ul className="footer-sitemap">
               <li>
-                <Link className="footer-link" to="/">
+                <Link className="footer-nav-link" to="/">
                   Home
                 </Link>
               </li>
               <li>
-                <Link className="footer-link" to="/gallery">
+                <Link className="footer-nav-link" to="/gallery">
                   Gallery
                 </Link>
               </li>
               <li>
-                <Link className="footer-link" to="/menu">
+                <Link className="footer-nav-link" to="/menu">
                   Menu
                 </Link>
               </li>
               <li>
-                <Link className="footer-link" to="/contact">
+                <Link className="footer-nav-link" to="/contact">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link className="footer-link" to="/about">
+                <Link className="footer-nav-link" to="/about">
                   About
                 </Link>
               </li>
               <li>
-                <Link className="footer-link" to="/contact#book">
+                <Link className="footer-nav-link" to="/contact#book">
                   Book a table
                 </Link>
               </li>
@@ -142,12 +147,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Monumental editorial wordmark */}
-        <div className="footer-wordmark-wrap" aria-hidden="true">
-          <span className="footer-wordmark">{cafe.name}</span>
-        </div>
-
-        {/* Legal & back-to-top strip */}
+        {/* Bottom strip */}
         <div className="footer-bottom">
           <span>
             © {year} {cafe.name}

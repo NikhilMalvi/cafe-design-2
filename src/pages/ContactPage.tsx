@@ -5,54 +5,58 @@ import { cafe } from '../data/cafe';
 import {
   buildWhatsAppUrl,
   formatDayHours,
-  formatTimeDisplay,
-  getDayForISODate,
   getNowInTimeZone,
   getOpenStatus,
-  parseTimeToMinutes,
 } from '../utils/hours';
 
 interface ContactPageProps {
   bookingRef: RefObject<HTMLElement | null>;
 }
 
-interface BookingFormState {
+interface ContactFormState {
   name: string;
+  email: string;
   phone: string;
-  date: string;
-  time: string;
-  guests: string;
+  topic: string;
+  message: string;
 }
 
-type BookingErrors = Partial<Record<keyof BookingFormState, string>>;
+type ContactErrors = Partial<Record<keyof ContactFormState, string>>;
 
 interface SubmissionResult {
-  message: string;
+  formattedMessage: string;
   whatsappUrl: string | null;
+  mailtoUrl: string | null;
 }
+
+const TOPICS = [
+  'General question',
+  'Group seating or event',
+  'Catering or private hire',
+  'Coffee beans and wholesale',
+  'Feedback',
+] as const;
 
 export function ContactPage({ bookingRef }: ContactPageProps) {
   const cafeNow = getNowInTimeZone(cafe.timeZone);
   const status = getOpenStatus(cafe.hours, cafe.timeZone);
-  const [form, setForm] = useState<BookingFormState>({
+  const [form, setForm] = useState<ContactFormState>({
     name: '',
+    email: '',
     phone: '',
-    date: '',
-    time: '',
-    guests: '2',
+    topic: TOPICS[0],
+    message: '',
   });
-  const [errors, setErrors] = useState<BookingErrors>({});
+  const [errors, setErrors] = useState<ContactErrors>({});
   const [submission, setSubmission] = useState<SubmissionResult | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [mapsNotice, setMapsNotice] = useState(false);
-
-  const todayISO = cafeNow.dateISO;
 
   useEffect(() => {
     setMapsNotice(false);
   }, []);
 
-  const updateField = <K extends keyof BookingFormState>(field: K, value: string) => {
+  const updateField = <K extends keyof ContactFormState>(field: K, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => {
@@ -66,8 +70,8 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
     }
   };
 
-  const validate = (): BookingErrors => {
-    const next: BookingErrors = {};
+  const validate = (): ContactErrors => {
+    const next: ContactErrors = {};
 
     if (!form.name.trim()) {
       next.name = 'Enter your name.';
@@ -75,52 +79,22 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
       next.name = 'Enter at least 2 characters for your name.';
     }
 
-    const phoneDigits = form.phone.replace(/\D/g, '');
-    if (!form.phone.trim()) {
-      next.phone = 'Enter your phone number.';
-    } else if (phoneDigits.length < 7) {
+    const emailTrimmed = form.email.trim();
+    if (!emailTrimmed) {
+      next.email = 'Enter your email address.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
+      next.email = 'Enter a valid email address.';
+    }
+
+    const phoneTrimmed = form.phone.trim();
+    if (phoneTrimmed && phoneTrimmed.replace(/\D/g, '').length < 7) {
       next.phone = 'Enter a valid phone number with at least 7 digits.';
     }
 
-    if (!form.date) {
-      next.date = 'Choose a date for your table.';
-    } else if (form.date < todayISO) {
-      next.date = 'Choose today or a future date.';
-    } else {
-      const chosenDay = getDayForISODate(form.date, cafe.hours);
-      if (chosenDay?.closed) {
-        next.date = `The cafe is closed on ${chosenDay.day}. Choose another day.`;
-      }
-    }
-
-    if (!form.time) {
-      next.time = 'Choose a time for your table.';
-    } else {
-      const chosenMinutes = parseTimeToMinutes(form.time);
-      if (chosenMinutes === null) {
-        next.time = 'Enter a valid time.';
-      } else if (form.date && form.date >= todayISO) {
-        const chosenDay = getDayForISODate(form.date, cafe.hours);
-        if (chosenDay && !chosenDay.closed && chosenDay.open && chosenDay.close) {
-          const openMinutes = parseTimeToMinutes(chosenDay.open);
-          const closeMinutes = parseTimeToMinutes(chosenDay.close);
-          if (openMinutes !== null && closeMinutes !== null) {
-            if (chosenMinutes < openMinutes || chosenMinutes >= closeMinutes) {
-              next.time = `Choose a time within ${chosenDay.day} opening hours (${formatTimeDisplay(chosenDay.open)} – ${formatTimeDisplay(chosenDay.close)}).`;
-            }
-          }
-        }
-      }
-    }
-
-    const guestTrimmed = form.guests.trim();
-    const guestCount = Number(guestTrimmed);
-    if (!guestTrimmed) {
-      next.guests = 'Enter the number of guests.';
-    } else if (!Number.isInteger(guestCount) || guestCount < 1) {
-      next.guests = 'Enter a whole number of at least 1 guest.';
-    } else if (guestCount > 20) {
-      next.guests = 'For groups larger than 20, call or email the cafe directly.';
+    if (!form.message.trim()) {
+      next.message = 'Write a short message.';
+    } else if (form.message.trim().length < 10) {
+      next.message = 'Add at least 10 characters so we can help.';
     }
 
     return next;
@@ -131,47 +105,52 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
     const foundErrors = validate();
     setErrors(foundErrors);
 
-    const firstErrorField = (Object.keys(foundErrors) as Array<keyof BookingFormState>)[0];
+    const firstErrorField = (Object.keys(foundErrors) as Array<keyof ContactFormState>)[0];
     if (firstErrorField) {
-      const inputEl = document.getElementById(`booking-${firstErrorField}`);
+      const inputEl = document.getElementById(`contact-${firstErrorField}`);
       inputEl?.focus();
       return;
     }
 
-    const guestCount = Number(form.guests.trim());
-    const formattedMessage = [
-      `Hello ${cafe.name}, I would like to book a table.`,
+    const lines = [
+      `Hello ${cafe.name},`,
+      `Topic: ${form.topic}`,
       `Name: ${form.name.trim()}`,
-      `Phone: ${form.phone.trim()}`,
-      `Date: ${form.date}`,
-      `Time: ${formatTimeDisplay(form.time)}`,
-      `Guests: ${guestCount}`,
-    ].join('\n');
+      `Email: ${form.email.trim()}`,
+      ...(form.phone.trim() ? [`Phone: ${form.phone.trim()}`] : []),
+      '',
+      form.message.trim(),
+    ];
+    const formattedMessage = lines.join('\n');
 
-    if (cafe.whatsappNumber) {
-      const url = buildWhatsAppUrl(cafe.whatsappNumber, formattedMessage);
-      setSubmission({ message: formattedMessage, whatsappUrl: url });
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } else {
-      setSubmission({ message: formattedMessage, whatsappUrl: null });
+    const whatsappUrl = cafe.whatsappNumber
+      ? buildWhatsAppUrl(cafe.whatsappNumber, formattedMessage)
+      : null;
+    const mailtoUrl = cafe.email
+      ? `mailto:${cafe.email}?subject=${encodeURIComponent(`${form.topic} — ${form.name.trim()}`)}&body=${encodeURIComponent(formattedMessage)}`
+      : null;
+
+    setSubmission({ formattedMessage, whatsappUrl, mailtoUrl });
+    if (whatsappUrl) {
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     }
   };
 
   return (
     <>
       <PageMeta
-        title={`Contact and booking — ${cafe.name}`}
-        description={`Opening hours, address, directions, table booking, and direct contact details for ${cafe.name}.`}
+        title={`Contact — ${cafe.name}`}
+        description={`Opening hours, address, directions, contact form, and direct details for ${cafe.name}.`}
       />
 
-      {/* Modern concierge masthead with live status & jump-to-booking */}
+      {/* Editorial masthead with live status & jump to contact form */}
       <section className="contact-masthead">
         <div className="container">
           <div className="contact-masthead-grid">
             <div>
               <h1>Contact</h1>
               <p className="page-intro-lead">
-                Hours, directions, and table booking via WhatsApp.
+                Hours, directions, and a quick way to get in touch.
               </p>
             </div>
 
@@ -181,7 +160,7 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                 {status.confirmed ? ` · ${status.label}` : ''}
               </p>
               <a href="#book" className="btn-text">
-                <span>Book a table</span>
+                <span>Send a message</span>
                 <ArrowDown size={15} weight="regular" aria-hidden="true" />
               </a>
             </div>
@@ -190,37 +169,35 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
       </section>
 
       <div className="container" style={{ paddingBottom: 'var(--section-gap)' }}>
-        {/* 1. Hours for each day with today highlighted */}
-        <section className="contact-block" id="hours" aria-labelledby="hours-heading">
-          <div className="contact-block-heading">
-            <h2 id="hours-heading">Opening hours</h2>
-            <p className="contact-subcopy">
-              {cafeNow.usingCafeTimeZone
-                ? `Times shown in ${cafe.cityPlaceholder}.`
-                : cafe.timeZonePlaceholder}
+        {/* 1. Compressed horizontal 7-day opening hours strip */}
+        <section className="contact-hours-compact" id="hours" aria-labelledby="hours-heading">
+          <div className="hours-compact-top">
+            <h2 id="hours-heading" className="hours-compact-title">
+              Opening hours
+            </h2>
+            <p className="hours-compact-tz">
+              {cafeNow.usingCafeTimeZone ? cafe.cityPlaceholder : cafe.timeZonePlaceholder}
             </p>
           </div>
 
-          <div className="hours-sheet">
-            <ul className="hours-list">
-              {cafe.hours.map((entry) => {
-                const isToday = entry.dayIndex === cafeNow.dayIndex;
-                return (
-                  <li
-                    key={entry.day}
-                    className={`hours-row${isToday ? ' is-today' : ''}${entry.closed ? ' is-closed' : ''}`}
-                    aria-current={isToday ? 'date' : undefined}
-                  >
-                    <span className="hours-day">
-                      <span>{entry.day}</span>
-                      {isToday && <span className="hours-today-mark">Today</span>}
-                    </span>
-                    <span className="hours-time tabular">{formatDayHours(entry)}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <ul className="hours-strip">
+            {cafe.hours.map((entry) => {
+              const isToday = entry.dayIndex === cafeNow.dayIndex;
+              return (
+                <li
+                  key={entry.day}
+                  className={`hours-strip-cell${isToday ? ' is-today' : ''}${entry.closed ? ' is-closed' : ''}`}
+                  aria-current={isToday ? 'date' : undefined}
+                >
+                  <span className="hours-strip-day">
+                    <span>{entry.day.slice(0, 3)}</span>
+                    {isToday && <span className="hours-strip-today">Today</span>}
+                  </span>
+                  <span className="hours-strip-time tabular">{formatDayHours(entry)}</span>
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         {/* 2. Address with "Get directions" button + street photo */}
@@ -271,30 +248,30 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
           </figure>
         </section>
 
-        {/* 3. Standout booking form folio card */}
+        {/* 3. General Contact form (keeps id="book" so existing nav links land here cleanly) */}
         <section
           ref={bookingRef}
           className="contact-booking-band booking-section"
           id="book"
-          aria-labelledby="book-heading"
+          aria-labelledby="contact-form-heading"
         >
           <div className="booking-folio">
             <div className="booking-folio-intro">
-              <h2 id="book-heading">Book a table</h2>
+              <h2 id="contact-form-heading">Send a message</h2>
               <p className="contact-subcopy">
-                All five fields are required, and times must sit within opening hours. Submitting opens WhatsApp with your message written — your table is confirmed only when the cafe replies.
+                Ask about group seating, private events, beans, or anything else. We reply during opening hours on WhatsApp or by email.
               </p>
             </div>
 
             <div className="booking-folio-main">
-              <form className="booking-form" onSubmit={handleSubmit} noValidate>
+              <form className="contact-form" onSubmit={handleSubmit} noValidate>
                 <div className="form-grid-two">
                   <div className="field">
-                    <label htmlFor="booking-name" className="field-label">
+                    <label htmlFor="contact-name" className="field-label">
                       Name
                     </label>
                     <input
-                      id="booking-name"
+                      id="contact-name"
                       name="name"
                       type="text"
                       autoComplete="name"
@@ -302,122 +279,109 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                       value={form.name}
                       onChange={(e) => updateField('name', e.target.value)}
                       aria-invalid={Boolean(errors.name)}
-                      aria-describedby={errors.name ? 'booking-name-error' : undefined}
+                      aria-describedby={errors.name ? 'contact-name-error' : undefined}
                       className="field-input"
                     />
                     {errors.name && (
-                      <span id="booking-name-error" className="field-error" role="alert">
+                      <span id="contact-name-error" className="field-error" role="alert">
                         {errors.name}
                       </span>
                     )}
                   </div>
 
                   <div className="field">
-                    <label htmlFor="booking-phone" className="field-label">
-                      Phone
+                    <label htmlFor="contact-email" className="field-label">
+                      Email
                     </label>
                     <input
-                      id="booking-phone"
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => updateField('email', e.target.value)}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                      className="field-input"
+                    />
+                    {errors.email && (
+                      <span id="contact-email-error" className="field-error" role="alert">
+                        {errors.email}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="form-grid-two">
+                  <div className="field">
+                    <label htmlFor="contact-phone" className="field-label">
+                      Phone (optional)
+                    </label>
+                    <input
+                      id="contact-phone"
                       name="phone"
                       type="tel"
                       autoComplete="tel"
-                      required
                       value={form.phone}
                       onChange={(e) => updateField('phone', e.target.value)}
                       aria-invalid={Boolean(errors.phone)}
-                      aria-describedby={errors.phone ? 'booking-phone-error' : undefined}
+                      aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
                       className="field-input tabular"
                     />
                     {errors.phone && (
-                      <span id="booking-phone-error" className="field-error" role="alert">
+                      <span id="contact-phone-error" className="field-error" role="alert">
                         {errors.phone}
                       </span>
                     )}
                   </div>
+
+                  <div className="field">
+                    <label htmlFor="contact-topic" className="field-label">
+                      Topic
+                    </label>
+                    <select
+                      id="contact-topic"
+                      name="topic"
+                      value={form.topic}
+                      onChange={(e) => updateField('topic', e.target.value)}
+                      className="field-input"
+                    >
+                      {TOPICS.map((topic) => (
+                        <option key={topic} value={topic}>
+                          {topic}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
-                <div className="form-grid-three">
-                  <div className="field">
-                    <label htmlFor="booking-date" className="field-label">
-                      Date
-                    </label>
-                    <input
-                      id="booking-date"
-                      name="date"
-                      type="date"
-                      required
-                      min={todayISO}
-                      value={form.date}
-                      onChange={(e) => updateField('date', e.target.value)}
-                      aria-invalid={Boolean(errors.date)}
-                      aria-describedby={errors.date ? 'booking-date-error' : undefined}
-                      className="field-input tabular"
-                    />
-                    {errors.date && (
-                      <span id="booking-date-error" className="field-error" role="alert">
-                        {errors.date}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="field">
-                    <label htmlFor="booking-time" className="field-label">
-                      Time
-                    </label>
-                    <input
-                      id="booking-time"
-                      name="time"
-                      type="time"
-                      required
-                      value={form.time}
-                      onChange={(e) => updateField('time', e.target.value)}
-                      aria-invalid={Boolean(errors.time)}
-                      aria-describedby={errors.time ? 'booking-time-error' : undefined}
-                      className="field-input tabular"
-                    />
-                    {errors.time && (
-                      <span id="booking-time-error" className="field-error" role="alert">
-                        {errors.time}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="field">
-                    <label htmlFor="booking-guests" className="field-label">
-                      Number of guests
-                    </label>
-                    <input
-                      id="booking-guests"
-                      name="guests"
-                      type="number"
-                      inputMode="numeric"
-                      min={1}
-                      max={20}
-                      step={1}
-                      required
-                      value={form.guests}
-                      onChange={(e) => updateField('guests', e.target.value)}
-                      aria-invalid={Boolean(errors.guests)}
-                      aria-describedby={errors.guests ? 'booking-guests-error' : undefined}
-                      className="field-input tabular"
-                    />
-                    {errors.guests && (
-                      <span id="booking-guests-error" className="field-error" role="alert">
-                        {errors.guests}
-                      </span>
-                    )}
-                  </div>
+                <div className="field">
+                  <label htmlFor="contact-message" className="field-label">
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    required
+                    value={form.message}
+                    onChange={(e) => updateField('message', e.target.value)}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                    className="field-input field-textarea"
+                  />
+                  {errors.message && (
+                    <span id="contact-message-error" className="field-error" role="alert">
+                      {errors.message}
+                    </span>
+                  )}
                 </div>
 
                 <div>
                   <button type="submit" className="btn btn-primary btn-lg">
-                    Request table on WhatsApp
+                    Send message
                   </button>
-                  {!cafeNow.usingCafeTimeZone && (
-                    <p className="field-hint" style={{ marginTop: 'var(--space-14)' }}>
-                      Opening-hours checks activate once daily hours are set.
-                    </p>
-                  )}
                 </div>
               </form>
 
@@ -428,13 +392,13 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                   aria-live="polite"
                   style={{ marginTop: 'var(--space-28)' }}
                 >
-                  <h3>Booking request prepared</h3>
+                  <h3>Message ready</h3>
                   <p>
-                    Your table is confirmed only when the cafe replies on WhatsApp.
+                    Send your message via WhatsApp or email below. We will reply once the cafe receives it.
                   </p>
-                  <pre className="booking-message-preview">{submission.message}</pre>
-                  {submission.whatsappUrl ? (
-                    <div>
+                  <pre className="booking-message-preview">{submission.formattedMessage}</pre>
+                  <div className="actions-row">
+                    {submission.whatsappUrl && (
                       <a
                         href={submission.whatsappUrl}
                         target="_blank"
@@ -444,19 +408,20 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                         <span>Open WhatsApp</span>
                         <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                       </a>
-                    </div>
-                  ) : (
-                    <p className="placeholder-note" style={{ marginTop: 0 }}>
-                      {cafe.whatsappPlaceholder} pending confirmation.
-                    </p>
-                  )}
+                    )}
+                    {submission.mailtoUrl && (
+                      <a href={submission.mailtoUrl} className="btn btn-secondary">
+                        Send by email
+                      </a>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
           </div>
         </section>
 
-        {/* 4. Common questions — modern numbered open-and-close rows */}
+        {/* 4. Common questions */}
         {cafe.faqs.length > 0 && (
           <section className="contact-block" id="questions" aria-labelledby="faq-heading">
             <div className="contact-block-heading">
@@ -506,7 +471,7 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
           </section>
         )}
 
-        {/* 5. Phone, email and Instagram — modern 3-column directory */}
+        {/* 5. Direct contact */}
         <section className="contact-direct-section" id="details" aria-labelledby="details-heading">
           <div className="section-heading-row">
             <h2 id="details-heading">Direct contact</h2>

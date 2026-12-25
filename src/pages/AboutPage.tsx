@@ -3,6 +3,16 @@ import { PageMeta } from '../components/PageMeta';
 import { cafe } from '../data/cafe';
 
 export function AboutPage() {
+  const firstStory = cafe.about.storyBlocks[0];
+  const secondStory = cafe.about.storyBlocks[1];
+  const extraStories = cafe.about.storyBlocks.slice(2);
+
+  // Craft photographs paired with each founder (distinct from the story blocks above)
+  const founderPhotos = [
+    cafe.galleryGroups[1]?.photos[1], // fav-pourover (coffee bar & roasting)
+    cafe.galleryGroups[1]?.photos[3], // food-sourdough (bakery & kitchen)
+  ];
+
   return (
     <>
       <PageMeta
@@ -10,134 +20,156 @@ export function AboutPage() {
         description={`Our story, who runs ${cafe.name}, and what makes the cafe different.`}
       />
 
-      {/* Modern asymmetric editorial masthead */}
-      <section className="about-masthead">
+      {/* Same calm page-intro hero as Menu, Gallery, and Contact */}
+      <section className="page-intro">
         <div className="container">
-          <div className="about-masthead-grid">
-            <div className="about-masthead-copy">
-              <h1>About</h1>
-              <p className="about-lead">{cafe.about.intro}</p>
-              <nav className="about-jump-nav" aria-label="On this page">
-                <a href="#story" className="about-jump-link">
-                  Story
-                </a>
-                <a href="#people" className="about-jump-link">
-                  People
-                </a>
-                <a href="#special" className="about-jump-link">
-                  Approach
-                </a>
-                {cafe.about.timeline.length > 0 && (
-                  <a href="#timeline" className="about-jump-link">
-                    Timeline
-                  </a>
-                )}
-              </nav>
-            </div>
+          <h1>About</h1>
+          <p className="page-intro-lead">{cafe.about.intro}</p>
+        </div>
+      </section>
 
-            <div className="about-masthead-media">
+      {/* Section 1: Paper — full-width photo + bottom offset editorial caption */}
+      {firstStory && (
+        <section className="section-divider about-wide-story" id="story">
+          <div className="container">
+            <figure className="about-chapter-figure">
               <img
-                src={cafe.about.leadPhoto.src}
-                alt={cafe.about.leadPhoto.alt}
-                width={cafe.about.leadPhoto.width}
-                height={cafe.about.leadPhoto.height}
-                className="about-lead-photo"
-                style={
-                  cafe.about.leadPhoto.objectPosition
-                    ? { objectPosition: cafe.about.leadPhoto.objectPosition }
-                    : undefined
-                }
+                src={firstStory.photo.src}
+                alt={firstStory.photo.alt}
+                width={firstStory.photo.width}
+                height={firstStory.photo.height}
+                className="about-chapter-image"
                 fetchPriority="high"
               />
+            </figure>
+            <div className="about-chapter-row">
+              <h2>{firstStory.heading}</h2>
+              <p className="about-chapter-body">{firstStory.body}</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Story chapters — wide photos interleaved with editorial offset reading rows */}
-      <section className="section-divider" id="story" aria-label="Our story">
-        <div className="container about-chapters">
-          {cafe.about.storyBlocks.map((block) => (
-            <article key={block.id} className="about-chapter">
-              <figure className="about-chapter-figure">
-                <img
-                  src={block.photo.src}
-                  alt={block.photo.alt}
-                  width={block.photo.width}
-                  height={block.photo.height}
-                  className="about-chapter-image"
-                  loading="lazy"
-                />
-              </figure>
-              <div className="about-chapter-row">
-                <div className="about-chapter-title">
-                  <h2>{block.heading}</h2>
-                </div>
-                <p className="about-chapter-body">{block.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      {/* Section 2: Warm Oat — side-by-side split (copy left, room photo right) */}
+      {secondStory && (
+        <section className="section band-oat">
+          <div className="container about-split-story">
+            <div className="about-split-copy">
+              <h2>{secondStory.heading}</h2>
+              <p>{secondStory.body}</p>
+            </div>
+            <figure className="about-split-media">
+              <img
+                src={secondStory.photo.src}
+                alt={secondStory.photo.alt}
+                width={secondStory.photo.width}
+                height={secondStory.photo.height}
+                className="about-split-photo"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </section>
+      )}
 
-      {/* White folio sheet — Who runs the cafe & What makes it special */}
-      <section className="about-folio-band" aria-label="People and approach">
+      {/* Optional extra story blocks if added later */}
+      {extraStories.map((block) => (
+        <section key={block.id} className="section section-divider">
+          <div className="container about-chapter">
+            <figure className="about-chapter-figure">
+              <img
+                src={block.photo.src}
+                alt={block.photo.alt}
+                width={block.photo.width}
+                height={block.photo.height}
+                className="about-chapter-image"
+                loading="lazy"
+              />
+            </figure>
+            <div className="about-chapter-row">
+              <h2>{block.heading}</h2>
+              <p className="about-chapter-body">{block.body}</p>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      {/* Section 3: Paper — Who runs the cafe (2-col founder & craft pairings) */}
+      <section className="section" id="people" aria-labelledby="people-heading">
         <div className="container">
-          <div className="about-folio">
-            {/* Who runs the cafe */}
-            <div className="about-folio-section" id="people">
-              <div className="about-folio-heading">
-                <h2>Who runs the cafe</h2>
-                <p className="about-folio-summary">{cafe.about.people}</p>
-              </div>
-
-              {cafe.about.founders && cafe.about.founders.length > 0 && (
-                <div className="founders-grid">
-                  {cafe.about.founders.map((person) => (
-                    <div key={person.name} className="founder-card">
-                      <h3>{person.name}</h3>
-                      <p className="founder-role">{person.role}</p>
-                      <p className="founder-note">{person.note}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* What makes it special */}
-            <div className="about-folio-section about-folio-divider" id="special">
-              <div className="about-folio-heading">
-                <h2>What makes it special</h2>
-                <p className="about-folio-summary">{cafe.about.special}</p>
-              </div>
-
-              {cafe.about.highlights && cafe.about.highlights.length > 0 && (
-                <dl className="highlights-grid">
-                  {cafe.about.highlights.map((item) => (
-                    <div key={item.title} className="highlight-item">
-                      <dt className="highlight-term">{item.title}</dt>
-                      <dd className="highlight-desc">{item.detail}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-            </div>
+          <div className="about-people-header">
+            <h2 id="people-heading">Who runs the cafe</h2>
+            <p className="about-people-lead">{cafe.about.people}</p>
           </div>
+
+          {cafe.about.founders && cafe.about.founders.length > 0 && (
+            <div className="about-founders-editorial">
+              {cafe.about.founders.map((person, index) => {
+                const craftPhoto = founderPhotos[index];
+                return (
+                  <article key={person.name} className="about-founder-item">
+                    {craftPhoto && (
+                      <img
+                        src={craftPhoto.src}
+                        alt={craftPhoto.alt}
+                        width={craftPhoto.width}
+                        height={craftPhoto.height}
+                        className="about-founder-photo"
+                        loading="lazy"
+                      />
+                    )}
+                    <div className="about-founder-meta">
+                      <h3>{person.name}</h3>
+                      <span className="founder-role">{person.role}</span>
+                    </div>
+                    <p className="founder-note">{person.note}</p>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Timeline — modern large-year index, rendered ONLY when real dates exist */}
+      {/* Section 4: Deep Slate — What makes it special (dark horizontal ledger) */}
+      <section
+        className="section band-slate-deep surface-espresso"
+        id="special"
+        aria-labelledby="special-heading"
+      >
+        <div className="container about-special-grid">
+          <div className="about-special-intro">
+            <h2 id="special-heading" className="on-dark-heading">
+              What makes it special
+            </h2>
+            <p className="on-dark-body">{cafe.about.special}</p>
+          </div>
+
+          {cafe.about.highlights && cafe.about.highlights.length > 0 && (
+            <dl className="about-special-list">
+              {cafe.about.highlights.map((item) => (
+                <div key={item.title} className="about-special-row">
+                  <dt className="about-special-term">{item.title}</dt>
+                  <dd className="about-special-desc">{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      </section>
+
+      {/* Section 5: Soft Sage — horizontal 4-column timeline */}
       {cafe.about.timeline.length > 0 && (
-        <section className="section section-divider" id="timeline" aria-labelledby="timeline-heading">
+        <section className="section band-sage" id="timeline" aria-labelledby="timeline-heading">
           <div className="container">
             <div className="section-heading-row">
               <h2 id="timeline-heading">Timeline</h2>
             </div>
-            <ol className="timeline-modern">
+            <ol className="timeline-horizontal">
               {cafe.about.timeline.map((entry) => (
-                <li key={`${entry.date}-${entry.text}`} className="timeline-modern-row">
-                  <span className="timeline-modern-year tabular">{entry.date}</span>
-                  <span className="timeline-modern-text">{entry.text}</span>
+                <li key={`${entry.date}-${entry.text}`} className="timeline-h-item">
+                  <span className="timeline-h-year tabular">{entry.date}</span>
+                  <span className="timeline-h-text">{entry.text}</span>
                 </li>
               ))}
             </ol>
@@ -145,18 +177,18 @@ export function AboutPage() {
         </section>
       )}
 
-      {/* Calm closing CTA on warm Oat band */}
-      <section className="section band-oat">
+      {/* Section 6: Paper — calm closing invitation */}
+      <section className="section">
         <div className="container about-closing">
           <p className="about-closing-line">
-            See what is pouring today, or hold a table before you come by.
+            See what is pouring today, or send us a message before you visit.
           </p>
           <div className="actions-row">
             <Link to="/menu" className="btn btn-primary">
               See the menu
             </Link>
             <Link to="/contact#book" className="btn btn-secondary">
-              Book a table
+              Send a message
             </Link>
           </div>
         </div>

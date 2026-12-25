@@ -27,6 +27,7 @@ export function HomePage() {
     cafe.galleryGroups[2]?.photos[0], // outside-street
   ].filter((photo): photo is NonNullable<typeof photo> => Boolean(photo));
 
+  const heroSecondaryPhoto = cafe.galleryGroups[1]?.photos[5]; // food-iced-tall (unused elsewhere on Home)
   const featurePhoto = cafe.galleryGroups[1]?.photos[0]; // food-cups-circle (slate stoneware cups)
 
   const dailyRhythm = [
@@ -49,29 +50,16 @@ export function HomePage() {
         description={`Opening hours, house favourites, menu, directions, and table booking for ${cafe.name}.`}
       />
 
-      {/* Edge-to-edge room photograph */}
-      <div className="hero-photo-wrap">
-        <img
-          src={cafe.heroImage.src}
-          alt={cafe.heroImage.alt}
-          width={cafe.heroImage.width}
-          height={cafe.heroImage.height}
-          className="hero-photo"
-          style={
-            cafe.heroImage.objectPosition
-              ? { objectPosition: cafe.heroImage.objectPosition }
-              : undefined
-          }
-          fetchPriority="high"
-        />
-      </div>
-
-      {/* Band 1: Paper — headline, one-liner, actions | today's hours, address, directions */}
-      <section className="section-first">
-        <div className="container">
-          <div className="home-summary-grid">
-            <div>
-              <h1>{cafe.headline}</h1>
+      {/* Band 1: Modern asymmetric split hero with full-height photo diptych */}
+      <section className="hero-editorial">
+        <div className="hero-editorial-grid">
+          <div className="hero-editorial-copy">
+            <div className="hero-copy-top">
+              <p className="hero-meta-line tabular">
+                {cafe.cityPlaceholder} · {status.today.day}, {status.todayHours}
+                {status.confirmed ? ` · ${status.label}` : ''}
+              </p>
+              <h1 className="hero-title">{cafe.headline}</h1>
               <p className="home-tagline">{cafe.tagline}</p>
               <div className="actions-row">
                 <Link to="/menu" className="btn btn-primary">
@@ -83,38 +71,55 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="home-facts">
-              <div>
-                <p className="fact-block-label">Today</p>
-                <p className="fact-block-value tabular">
-                  {status.today.day}, {status.todayHours}
-                </p>
-                {status.confirmed && <p className="field-hint">{status.label}</p>}
+            <div className="hero-facts-bar">
+              <div className="hero-fact-cell">
+                <span className="fact-block-label">Today</span>
+                <span className="hero-fact-value tabular">{status.todayHours}</span>
               </div>
-
-              <div>
-                <p className="fact-block-label">Address</p>
-                <p className="fact-block-value">{cafe.address}</p>
+              <div className="hero-fact-cell">
+                <span className="fact-block-label">Location</span>
+                <span className="hero-fact-value">12th Main, Indiranagar</span>
               </div>
-
-              <div>
+              <div className="hero-fact-cell">
+                <span className="fact-block-label">Directions</span>
                 {cafe.mapsUrl ? (
                   <a
                     href={cafe.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-text"
+                    className="hero-fact-link"
                   >
-                    <span>Get directions</span>
-                    <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
+                    <span>Google Maps</span>
+                    <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
                   </a>
                 ) : (
-                  <Link to="/contact#directions" className="btn-text">
+                  <Link to="/contact#directions" className="hero-fact-link">
                     Get directions
                   </Link>
                 )}
               </div>
             </div>
+          </div>
+
+          <div className="hero-diptych">
+            <img
+              src={cafe.heroImage.src}
+              alt={cafe.heroImage.alt}
+              width={cafe.heroImage.width}
+              height={cafe.heroImage.height}
+              className="hero-diptych-main"
+              fetchPriority="high"
+            />
+            {heroSecondaryPhoto && (
+              <img
+                src={heroSecondaryPhoto.src}
+                alt={heroSecondaryPhoto.alt}
+                width={heroSecondaryPhoto.width}
+                height={heroSecondaryPhoto.height}
+                className="hero-diptych-side"
+                fetchPriority="high"
+              />
+            )}
           </div>
         </div>
       </section>
