@@ -48,6 +48,17 @@ export interface StoryBlock {
   photo: PhotoAsset;
 }
 
+export interface FounderEntry {
+  name: string;
+  role: string;
+  note: string;
+}
+
+export interface HighlightEntry {
+  title: string;
+  detail: string;
+}
+
 export interface TimelineEntry {
   date: string;
   text: string;
@@ -368,8 +379,51 @@ export const cafe = {
     ] as StoryBlock[],
     people:
       'Alder is run by Ananya Rao, who leads the coffee bar and roasting schedule, and Kabir Mehta, who oversees the morning bakery and kitchen. Most weekdays you will find both behind the counter.',
+    founders: [
+      {
+        name: 'Ananya Rao',
+        role: 'Coffee bar and roasting',
+        note: 'Sources seasonal washed lots, manages weekly small-batch roasting, and leads the espresso bar.',
+      },
+      {
+        name: 'Kabir Mehta',
+        role: 'Bakery and kitchen',
+        note: 'Runs the morning sourdough and pastry bake before opening and shapes the short seasonal plate menu.',
+      },
+    ] as FounderEntry[],
     special:
       'We roast small batches once a week, bake every croissant and sourdough loaf before opening, and keep the room free of loud music. Free Wi-Fi runs along the back oak table, while front window seats stay laptop-free on weekends.',
+    highlights: [
+      {
+        title: 'Weekly roasting',
+        detail: 'Small batches roasted once a week for espresso and paper-filtered pour-over.',
+      },
+      {
+        title: 'Morning bake',
+        detail: 'Croissants, cardamom knots, and country sourdough baked on site before 8am.',
+      },
+      {
+        title: 'Calm room',
+        detail: 'Daylight seating without loud music, built for conversation and unhurried reading.',
+      },
+      {
+        title: 'Wi-Fi policy',
+        detail: 'Free Wi-Fi and sockets along the back oak bench; window seats stay laptop-free on weekends.',
+      },
+    ] as HighlightEntry[],
+    leadPhoto: {
+      src: favSlateCups,
+      alt: 'Slate-blue ceramic cups with latte art arranged on a wooden table beside greenery',
+      width: 1400,
+      height: 2100,
+      objectPosition: 'center 72%',
+    } satisfies PhotoAsset,
+    locationPhoto: {
+      src: outsideStreet,
+      alt: 'Outdoor cafe tables and chairs along the pavement beside the storefront',
+      width: 1400,
+      height: 933,
+    } satisfies PhotoAsset,
     timeline: [
       { date: '2022', text: 'First weekend pour-over bar hosted inside a neighbouring bookshop.' },
       { date: '2023', text: 'Signed the lease on 12th Main and fitted out the timber bar and windows.' },

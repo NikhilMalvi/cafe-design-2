@@ -1,17 +1,25 @@
-/* Design tokens — calm cafe magazine */
+/* Design tokens — calm cafe magazine with warm editorial bands */
 :root {
-  /* Palette (exact spec hex values) */
+  /* Core palette */
   --color-paper: #f9faf8;
   --color-white: #ffffff;
   --color-slate: #4c5b72;
   --color-slate-hover: #3b475a;
+  --color-slate-deep: #2f3b4d;
+  --color-slate-line: #49576b;
   --color-espresso: #1f1815;
   --color-amber: #f0a202;
   --color-amber-hover: #f5b533;
   --color-line: #d9d8d8;
+  --color-line-oat: #d8cfc0;
+  --color-line-sage: #c5cec2;
   --color-line-espresso: #433934;
   --color-red: #9b2c2c;
   --color-paper-tint: #f2f3ef;
+
+  /* Editorial surface tints (zero gradients, all >= 5.6:1 with Espresso/Slate) */
+  --color-oat: #f1ebe0;
+  --color-sage: #e4e9e2;
 
   /* Typography */
   --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;

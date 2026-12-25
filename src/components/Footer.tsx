@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, InstagramLogo } from '@phosphor-icons/react';
+import { ArrowUp, ArrowUpRight, InstagramLogo } from '@phosphor-icons/react';
 import { cafe } from '../data/cafe';
 import { getOpenStatus } from '../utils/hours';
 
@@ -7,53 +7,47 @@ export function Footer() {
   const status = getOpenStatus(cafe.hours, cafe.timeZone);
   const year = new Date().getFullYear();
 
+  const handleBackToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
   return (
     <footer className="site-footer surface-espresso">
       <div className="container">
-        <div className="footer-grid">
-          <div>
-            <p className="footer-brand">{cafe.name}</p>
-            <p className="footer-text">{cafe.address}</p>
-            {cafe.phone ? (
-              <p className="footer-text tabular">
-                <a className="footer-link" href={`tel:${cafe.phone.replace(/\s+/g, '')}`}>
-                  {cafe.phone}
-                </a>
-              </p>
-            ) : (
-              <p className="footer-text tabular">{cafe.phonePlaceholder}</p>
-            )}
-            {cafe.instagramUrl && (
-              <p className="footer-text">
-                <a
-                  className="footer-link"
-                  href={cafe.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <InstagramLogo size={16} weight="regular" aria-hidden="true" />
-                  <span>Instagram</span>
-                  <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
-                </a>
-              </p>
-            )}
+        {/* Top invitation band */}
+        <div className="footer-top-band">
+          <div className="footer-top-copy">
+            <h2 className="footer-headline">
+              Drop by for morning coffee, or save a table.
+            </h2>
+            <p className="footer-live-line tabular">
+              {status.confirmed && status.isOpen && (
+                <span className="footer-status-dot is-open" aria-hidden="true" />
+              )}
+              <span>
+                {status.today.day}: {status.todayHours}
+                {status.confirmed ? ` · ${status.label}` : ''}
+              </span>
+            </p>
           </div>
 
-          <div>
-            <h2 className="footer-heading">Today’s hours</h2>
-            <p className="footer-text tabular">
-              {status.today.day}: {status.todayHours}
-            </p>
-            <p className="footer-status">
-              {status.confirmed && (
-                <span
-                  className={`footer-status-dot${status.isOpen ? ' is-open' : ''}`}
-                  aria-hidden="true"
-                />
-              )}
-              <span>{status.confirmed ? status.label : '[Open or closed status]'}</span>
-            </p>
-            <p style={{ marginTop: 'var(--space-14)' }}>
+          <div className="footer-top-actions">
+            <Link to="/contact#book" className="btn btn-amber">
+              Book a table
+            </Link>
+            <Link to="/menu" className="footer-link">
+              See the menu
+            </Link>
+          </div>
+        </div>
+
+        {/* Modern 3-column utility directory */}
+        <div className="footer-directory">
+          <div className="footer-col">
+            <h3 className="footer-heading">Visit</h3>
+            <p className="footer-text">{cafe.address}</p>
+            <p className="footer-meta-line">{cafe.cityPlaceholder}</p>
+            <div className="footer-link-row">
               {cafe.mapsUrl ? (
                 <a
                   className="footer-link"
@@ -62,32 +56,61 @@ export function Footer() {
                   rel="noopener noreferrer"
                 >
                   <span>Get directions</span>
-                  <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+                  <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
                 </a>
               ) : (
                 <Link className="footer-link" to="/contact#directions">
                   Get directions
                 </Link>
               )}
-            </p>
+            </div>
           </div>
 
-          <div>
-            <h2 className="footer-heading">Pages</h2>
-            <ul className="footer-nav-list">
+          <div className="footer-col">
+            <h3 className="footer-heading">Contact</h3>
+            <ul className="footer-list">
+              <li>
+                {cafe.phone ? (
+                  <a
+                    className="footer-link tabular"
+                    href={`tel:${cafe.phone.replace(/\s+/g, '')}`}
+                  >
+                    {cafe.phone}
+                  </a>
+                ) : (
+                  <span className="footer-text tabular">{cafe.phonePlaceholder}</span>
+                )}
+              </li>
+              {cafe.email && (
+                <li>
+                  <a className="footer-link" href={`mailto:${cafe.email}`}>
+                    {cafe.email}
+                  </a>
+                </li>
+              )}
+              {cafe.instagramUrl && (
+                <li>
+                  <a
+                    className="footer-link"
+                    href={cafe.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <InstagramLogo size={16} weight="regular" aria-hidden="true" />
+                    <span>{cafe.instagramHandle || 'Instagram'}</span>
+                    <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h3 className="footer-heading">Explore</h3>
+            <ul className="footer-sitemap">
               <li>
                 <Link className="footer-link" to="/">
                   Home
-                </Link>
-              </li>
-              <li>
-                <Link className="footer-link" to="/menu">
-                  Menu
-                </Link>
-              </li>
-              <li>
-                <Link className="footer-link" to="/about">
-                  About
                 </Link>
               </li>
               <li>
@@ -96,8 +119,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link className="footer-link" to="/menu">
+                  Menu
+                </Link>
+              </li>
+              <li>
                 <Link className="footer-link" to="/contact">
                   Contact
+                </Link>
+              </li>
+              <li>
+                <Link className="footer-link" to="/about">
+                  About
                 </Link>
               </li>
               <li>
@@ -109,11 +142,25 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Monumental editorial wordmark */}
+        <div className="footer-wordmark-wrap" aria-hidden="true">
+          <span className="footer-wordmark">{cafe.name}</span>
+        </div>
+
+        {/* Legal & back-to-top strip */}
         <div className="footer-bottom">
           <span>
             © {year} {cafe.name}
           </span>
-          <span>{cafe.cityPlaceholder}</span>
+          <button
+            type="button"
+            className="footer-top-btn"
+            onClick={handleBackToTop}
+            aria-label="Back to top"
+          >
+            <span>Back to top</span>
+            <ArrowUp size={15} weight="regular" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </footer>

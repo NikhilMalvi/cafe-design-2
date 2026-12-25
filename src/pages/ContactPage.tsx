@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type RefObject } from 'react';
-import { ArrowUpRight, CaretDown, InstagramLogo } from '@phosphor-icons/react';
+import { ArrowDown, ArrowUpRight, InstagramLogo, Plus } from '@phosphor-icons/react';
 import { PageMeta } from '../components/PageMeta';
 import { cafe } from '../data/cafe';
 import {
@@ -8,6 +8,7 @@ import {
   formatTimeDisplay,
   getDayForISODate,
   getNowInTimeZone,
+  getOpenStatus,
   parseTimeToMinutes,
 } from '../utils/hours';
 
@@ -32,6 +33,7 @@ interface SubmissionResult {
 
 export function ContactPage({ bookingRef }: ContactPageProps) {
   const cafeNow = getNowInTimeZone(cafe.timeZone);
+  const status = getOpenStatus(cafe.hours, cafe.timeZone);
   const [form, setForm] = useState<BookingFormState>({
     name: '',
     phone: '',
@@ -162,12 +164,28 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
         description={`Opening hours, address, directions, table booking, and direct contact details for ${cafe.name}.`}
       />
 
-      <section className="page-intro">
+      {/* Modern concierge masthead with live status & jump-to-booking */}
+      <section className="contact-masthead">
         <div className="container">
-          <h1>Contact</h1>
-          <p className="page-intro-lead">
-            Hours, directions, and table booking via WhatsApp.
-          </p>
+          <div className="contact-masthead-grid">
+            <div>
+              <h1>Contact</h1>
+              <p className="page-intro-lead">
+                Hours, directions, and table booking via WhatsApp.
+              </p>
+            </div>
+
+            <div className="contact-status-strip">
+              <p className="contact-status-label tabular">
+                {status.today.day}, {status.todayHours}
+                {status.confirmed ? ` · ${status.label}` : ''}
+              </p>
+              <a href="#book" className="btn-text">
+                <span>Book a table</span>
+                <ArrowDown size={15} weight="regular" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -176,258 +194,276 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
         <section className="contact-block" id="hours" aria-labelledby="hours-heading">
           <div className="contact-block-heading">
             <h2 id="hours-heading">Opening hours</h2>
-            {!cafeNow.usingCafeTimeZone && (
-              <p className="field-hint" style={{ marginTop: 'var(--space-6)' }}>
-                {cafe.timeZonePlaceholder}
-              </p>
-            )}
+            <p className="contact-subcopy">
+              {cafeNow.usingCafeTimeZone
+                ? `Times shown in ${cafe.cityPlaceholder}.`
+                : cafe.timeZonePlaceholder}
+            </p>
           </div>
 
-          <ul className="hours-list">
-            {cafe.hours.map((entry) => {
-              const isToday = entry.dayIndex === cafeNow.dayIndex;
-              return (
-                <li
-                  key={entry.day}
-                  className={`hours-row${isToday ? ' is-today' : ''}`}
-                  aria-current={isToday ? 'date' : undefined}
-                >
-                  <span className="hours-day">
-                    <span>{entry.day}</span>
-                    {isToday && <span className="hours-today-mark">Today</span>}
-                  </span>
-                  <span className="hours-time tabular">{formatDayHours(entry)}</span>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="hours-sheet">
+            <ul className="hours-list">
+              {cafe.hours.map((entry) => {
+                const isToday = entry.dayIndex === cafeNow.dayIndex;
+                return (
+                  <li
+                    key={entry.day}
+                    className={`hours-row${isToday ? ' is-today' : ''}${entry.closed ? ' is-closed' : ''}`}
+                    aria-current={isToday ? 'date' : undefined}
+                  >
+                    <span className="hours-day">
+                      <span>{entry.day}</span>
+                      {isToday && <span className="hours-today-mark">Today</span>}
+                    </span>
+                    <span className="hours-time tabular">{formatDayHours(entry)}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </section>
 
-        {/* 2. Address with "Get directions" button */}
+        {/* 2. Address with "Get directions" button + street photo */}
         <section className="contact-block" id="directions" aria-labelledby="address-heading">
           <div className="contact-block-heading">
             <h2 id="address-heading">Address</h2>
+            <p className="contact-address-large">{cafe.address}</p>
+            <div style={{ marginTop: 'var(--space-28)' }}>
+              {cafe.mapsUrl ? (
+                <a
+                  href={cafe.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                >
+                  <span>Get directions</span>
+                  <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
+                </a>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => setMapsNotice(true)}
+                  >
+                    Get directions
+                  </button>
+                  {mapsNotice && (
+                    <p className="placeholder-note" role="status">
+                      Google Maps link pending confirmation.
+                    </p>
+                  )}
+                </>
+              )}
+            </div>
           </div>
 
-          <div>
-            <p style={{ color: 'var(--color-espresso)', marginBottom: 'var(--space-14)' }}>
-              {cafe.address}
-            </p>
-            {cafe.mapsUrl ? (
-              <a
-                href={cafe.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                <span>Get directions</span>
-                <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
-              </a>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setMapsNotice(true)}
-                >
-                  Get directions
-                </button>
-                {mapsNotice && (
-                  <p className="placeholder-note" role="status">
-                    Google Maps link pending confirmation.
-                  </p>
-                )}
-              </>
-            )}
-          </div>
+          <figure className="contact-location-figure">
+            <img
+              src={cafe.about.locationPhoto.src}
+              alt={cafe.about.locationPhoto.alt}
+              width={cafe.about.locationPhoto.width}
+              height={cafe.about.locationPhoto.height}
+              className="contact-location-photo"
+              loading="lazy"
+            />
+            <figcaption className="gallery-caption">{cafe.cityPlaceholder}</figcaption>
+          </figure>
         </section>
 
-        {/* 3. Booking form */}
+        {/* 3. Standout booking form folio card */}
         <section
           ref={bookingRef}
-          className="contact-block booking-section"
+          className="contact-booking-band booking-section"
           id="book"
           aria-labelledby="book-heading"
         >
-          <div className="contact-block-heading">
-            <h2 id="book-heading">Book a table</h2>
-            <p className="field-hint" style={{ marginTop: 'var(--space-14)', maxWidth: '38ch' }}>
-              All fields are required. Your table is confirmed only when the cafe replies on WhatsApp.
-            </p>
-          </div>
+          <div className="booking-folio">
+            <div className="booking-folio-intro">
+              <h2 id="book-heading">Book a table</h2>
+              <p className="contact-subcopy">
+                All five fields are required, and times must sit within opening hours. Submitting opens WhatsApp with your message written — your table is confirmed only when the cafe replies.
+              </p>
+            </div>
 
-          <div>
-            <form className="booking-form" onSubmit={handleSubmit} noValidate>
-              <div className="field">
-                <label htmlFor="booking-name" className="field-label">
-                  Name
-                </label>
-                <input
-                  id="booking-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  value={form.name}
-                  onChange={(e) => updateField('name', e.target.value)}
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? 'booking-name-error' : undefined}
-                  className="field-input"
-                />
-                {errors.name && (
-                  <span id="booking-name-error" className="field-error" role="alert">
-                    {errors.name}
-                  </span>
-                )}
-              </div>
-
-              <div className="field">
-                <label htmlFor="booking-phone" className="field-label">
-                  Phone
-                </label>
-                <input
-                  id="booking-phone"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  required
-                  value={form.phone}
-                  onChange={(e) => updateField('phone', e.target.value)}
-                  aria-invalid={Boolean(errors.phone)}
-                  aria-describedby={errors.phone ? 'booking-phone-error' : undefined}
-                  className="field-input tabular"
-                />
-                {errors.phone && (
-                  <span id="booking-phone-error" className="field-error" role="alert">
-                    {errors.phone}
-                  </span>
-                )}
-              </div>
-
-              <div className="form-grid-two">
-                <div className="field">
-                  <label htmlFor="booking-date" className="field-label">
-                    Date
-                  </label>
-                  <input
-                    id="booking-date"
-                    name="date"
-                    type="date"
-                    required
-                    min={todayISO}
-                    value={form.date}
-                    onChange={(e) => updateField('date', e.target.value)}
-                    aria-invalid={Boolean(errors.date)}
-                    aria-describedby={errors.date ? 'booking-date-error' : undefined}
-                    className="field-input tabular"
-                  />
-                  {errors.date && (
-                    <span id="booking-date-error" className="field-error" role="alert">
-                      {errors.date}
-                    </span>
-                  )}
-                </div>
-
-                <div className="field">
-                  <label htmlFor="booking-time" className="field-label">
-                    Time
-                  </label>
-                  <input
-                    id="booking-time"
-                    name="time"
-                    type="time"
-                    required
-                    value={form.time}
-                    onChange={(e) => updateField('time', e.target.value)}
-                    aria-invalid={Boolean(errors.time)}
-                    aria-describedby={errors.time ? 'booking-time-error' : undefined}
-                    className="field-input tabular"
-                  />
-                  {errors.time && (
-                    <span id="booking-time-error" className="field-error" role="alert">
-                      {errors.time}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="field">
-                <label htmlFor="booking-guests" className="field-label">
-                  Number of guests
-                </label>
-                <input
-                  id="booking-guests"
-                  name="guests"
-                  type="number"
-                  inputMode="numeric"
-                  min={1}
-                  max={20}
-                  step={1}
-                  required
-                  value={form.guests}
-                  onChange={(e) => updateField('guests', e.target.value)}
-                  aria-invalid={Boolean(errors.guests)}
-                  aria-describedby={errors.guests ? 'booking-guests-error' : undefined}
-                  className="field-input tabular"
-                />
-                {errors.guests && (
-                  <span id="booking-guests-error" className="field-error" role="alert">
-                    {errors.guests}
-                  </span>
-                )}
-              </div>
-
-              <div>
-                <button type="submit" className="btn btn-primary">
-                  Request table on WhatsApp
-                </button>
-                {!cafeNow.usingCafeTimeZone && (
-                  <p className="field-hint" style={{ marginTop: 'var(--space-14)' }}>
-                    Opening-hours checks activate once daily hours are set.
-                  </p>
-                )}
-              </div>
-            </form>
-
-            {submission && (
-              <div
-                className="booking-confirmation"
-                role="status"
-                aria-live="polite"
-                style={{ marginTop: 'var(--space-28)' }}
-              >
-                <h3>Booking request prepared</h3>
-                <p>
-                  Your table is confirmed only when the cafe replies on WhatsApp.
-                </p>
-                <pre className="booking-message-preview">{submission.message}</pre>
-                {submission.whatsappUrl ? (
-                  <div>
-                    <a
-                      href={submission.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary"
-                    >
-                      <span>Open WhatsApp</span>
-                      <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
-                    </a>
+            <div className="booking-folio-main">
+              <form className="booking-form" onSubmit={handleSubmit} noValidate>
+                <div className="form-grid-two">
+                  <div className="field">
+                    <label htmlFor="booking-name" className="field-label">
+                      Name
+                    </label>
+                    <input
+                      id="booking-name"
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      value={form.name}
+                      onChange={(e) => updateField('name', e.target.value)}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'booking-name-error' : undefined}
+                      className="field-input"
+                    />
+                    {errors.name && (
+                      <span id="booking-name-error" className="field-error" role="alert">
+                        {errors.name}
+                      </span>
+                    )}
                   </div>
-                ) : (
-                  <p className="placeholder-note" style={{ marginTop: 0 }}>
-                    {cafe.whatsappPlaceholder} pending confirmation.
+
+                  <div className="field">
+                    <label htmlFor="booking-phone" className="field-label">
+                      Phone
+                    </label>
+                    <input
+                      id="booking-phone"
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      required
+                      value={form.phone}
+                      onChange={(e) => updateField('phone', e.target.value)}
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'booking-phone-error' : undefined}
+                      className="field-input tabular"
+                    />
+                    {errors.phone && (
+                      <span id="booking-phone-error" className="field-error" role="alert">
+                        {errors.phone}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="form-grid-three">
+                  <div className="field">
+                    <label htmlFor="booking-date" className="field-label">
+                      Date
+                    </label>
+                    <input
+                      id="booking-date"
+                      name="date"
+                      type="date"
+                      required
+                      min={todayISO}
+                      value={form.date}
+                      onChange={(e) => updateField('date', e.target.value)}
+                      aria-invalid={Boolean(errors.date)}
+                      aria-describedby={errors.date ? 'booking-date-error' : undefined}
+                      className="field-input tabular"
+                    />
+                    {errors.date && (
+                      <span id="booking-date-error" className="field-error" role="alert">
+                        {errors.date}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="booking-time" className="field-label">
+                      Time
+                    </label>
+                    <input
+                      id="booking-time"
+                      name="time"
+                      type="time"
+                      required
+                      value={form.time}
+                      onChange={(e) => updateField('time', e.target.value)}
+                      aria-invalid={Boolean(errors.time)}
+                      aria-describedby={errors.time ? 'booking-time-error' : undefined}
+                      className="field-input tabular"
+                    />
+                    {errors.time && (
+                      <span id="booking-time-error" className="field-error" role="alert">
+                        {errors.time}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="booking-guests" className="field-label">
+                      Number of guests
+                    </label>
+                    <input
+                      id="booking-guests"
+                      name="guests"
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={20}
+                      step={1}
+                      required
+                      value={form.guests}
+                      onChange={(e) => updateField('guests', e.target.value)}
+                      aria-invalid={Boolean(errors.guests)}
+                      aria-describedby={errors.guests ? 'booking-guests-error' : undefined}
+                      className="field-input tabular"
+                    />
+                    {errors.guests && (
+                      <span id="booking-guests-error" className="field-error" role="alert">
+                        {errors.guests}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <button type="submit" className="btn btn-primary btn-lg">
+                    Request table on WhatsApp
+                  </button>
+                  {!cafeNow.usingCafeTimeZone && (
+                    <p className="field-hint" style={{ marginTop: 'var(--space-14)' }}>
+                      Opening-hours checks activate once daily hours are set.
+                    </p>
+                  )}
+                </div>
+              </form>
+
+              {submission && (
+                <div
+                  className="booking-confirmation"
+                  role="status"
+                  aria-live="polite"
+                  style={{ marginTop: 'var(--space-28)' }}
+                >
+                  <h3>Booking request prepared</h3>
+                  <p>
+                    Your table is confirmed only when the cafe replies on WhatsApp.
                   </p>
-                )}
-              </div>
-            )}
+                  <pre className="booking-message-preview">{submission.message}</pre>
+                  {submission.whatsappUrl ? (
+                    <div>
+                      <a
+                        href={submission.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary"
+                      >
+                        <span>Open WhatsApp</span>
+                        <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
+                      </a>
+                    </div>
+                  ) : (
+                    <p className="placeholder-note" style={{ marginTop: 0 }}>
+                      {cafe.whatsappPlaceholder} pending confirmation.
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </section>
 
-        {/* 4. Common questions — rendered ONLY when real answers are given */}
+        {/* 4. Common questions — modern numbered open-and-close rows */}
         {cafe.faqs.length > 0 && (
           <section className="contact-block" id="questions" aria-labelledby="faq-heading">
             <div className="contact-block-heading">
               <h2 id="faq-heading">Common questions</h2>
+              <p className="contact-subcopy tabular">
+                {cafe.faqs.length} {cafe.faqs.length === 1 ? 'question' : 'questions'}
+              </p>
             </div>
 
             <div className="faq-list">
@@ -443,11 +479,13 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                       id={`faq-trigger-${index}`}
                       onClick={() => setOpenFaqIndex(isOpen ? null : index)}
                     >
-                      <span>{faq.question}</span>
-                      <CaretDown
+                      <span className="faq-trigger-text">
+                        <span>{faq.question}</span>
+                      </span>
+                      <Plus
                         size={18}
                         weight="regular"
-                        className="faq-icon"
+                        className="faq-plus-icon"
                         aria-hidden="true"
                       />
                     </button>
@@ -468,53 +506,59 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
           </section>
         )}
 
-        {/* 5. Phone, email and Instagram */}
-        <section className="contact-block" id="details" aria-labelledby="details-heading">
-          <div className="contact-block-heading">
+        {/* 5. Phone, email and Instagram — modern 3-column directory */}
+        <section className="contact-direct-section" id="details" aria-labelledby="details-heading">
+          <div className="section-heading-row">
             <h2 id="details-heading">Direct contact</h2>
           </div>
 
-          <ul className="direct-list">
-            <li className="direct-row">
-              <span className="direct-label">Phone</span>
-              <span className="direct-value tabular">
+          <div className="direct-grid">
+            <div className="direct-card">
+              <span className="direct-card-label">Phone</span>
+              <div className="direct-card-value tabular">
                 {cafe.phone ? (
-                  <a href={`tel:${cafe.phone.replace(/\s+/g, '')}`}>{cafe.phone}</a>
+                  <a href={`tel:${cafe.phone.replace(/\s+/g, '')}`} className="direct-card-link">
+                    {cafe.phone}
+                  </a>
                 ) : (
                   cafe.phonePlaceholder
                 )}
-              </span>
-            </li>
-            <li className="direct-row">
-              <span className="direct-label">Email</span>
-              <span className="direct-value">
+              </div>
+            </div>
+
+            <div className="direct-card">
+              <span className="direct-card-label">Email</span>
+              <div className="direct-card-value">
                 {cafe.email ? (
-                  <a href={`mailto:${cafe.email}`}>{cafe.email}</a>
+                  <a href={`mailto:${cafe.email}`} className="direct-card-link">
+                    {cafe.email}
+                  </a>
                 ) : (
                   cafe.emailPlaceholder
                 )}
-              </span>
-            </li>
-            <li className="direct-row">
-              <span className="direct-label">Instagram</span>
-              <span className="direct-value">
+              </div>
+            </div>
+
+            <div className="direct-card">
+              <span className="direct-card-label">Instagram</span>
+              <div className="direct-card-value">
                 {cafe.instagramUrl ? (
                   <a
                     href={cafe.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-text"
+                    className="direct-card-link"
                   >
-                    <InstagramLogo size={16} weight="regular" aria-hidden="true" />
+                    <InstagramLogo size={18} weight="regular" aria-hidden="true" />
                     <span>{cafe.instagramHandle || 'Follow on Instagram'}</span>
-                    <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+                    <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
                   </a>
                 ) : (
                   cafe.instagramPlaceholder
                 )}
-              </span>
-            </li>
-          </ul>
+              </div>
+            </div>
+          </div>
         </section>
       </div>
     </>
