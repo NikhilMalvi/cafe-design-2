@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type RefObject } from 'react';
 import { ArrowDown, ArrowUpRight, InstagramLogo, Plus } from '@phosphor-icons/react';
 import { PageMeta } from '../components/PageMeta';
+import { Reveal } from '../components/Reveal';
 import { cafe } from '../data/cafe';
 import {
   buildWhatsAppUrl,
@@ -235,17 +236,19 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
             </div>
           </div>
 
-          <figure className="contact-location-figure">
-            <img
-              src={cafe.about.locationPhoto.src}
-              alt={cafe.about.locationPhoto.alt}
-              width={cafe.about.locationPhoto.width}
-              height={cafe.about.locationPhoto.height}
-              className="contact-location-photo"
-              loading="lazy"
-            />
-            <figcaption className="gallery-caption">{cafe.cityPlaceholder}</figcaption>
-          </figure>
+          <Reveal variant="photo">
+            <figure className="contact-location-figure">
+              <img
+                src={cafe.about.locationPhoto.src}
+                alt={cafe.about.locationPhoto.alt}
+                width={cafe.about.locationPhoto.width}
+                height={cafe.about.locationPhoto.height}
+                className="contact-location-photo"
+                loading="lazy"
+              />
+              <figcaption className="gallery-caption">{cafe.cityPlaceholder}</figcaption>
+            </figure>
+          </Reveal>
         </section>
 
         {/* 3. General Contact form (keeps id="book" so existing nav links land here cleanly) */}
@@ -387,7 +390,7 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
 
               {submission && (
                 <div
-                  className="booking-confirmation"
+                  className="booking-confirmation motion-enter-up"
                   role="status"
                   aria-live="polite"
                   style={{ marginTop: 'var(--space-28)' }}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
 import { PageMeta } from '../components/PageMeta';
+import { Reveal } from '../components/Reveal';
 import { cafe, getHouseFavourites } from '../data/cafe';
 import { formatDayHours, getNowInTimeZone, getOpenStatus } from '../utils/hours';
 
@@ -54,7 +55,7 @@ export function HomePage() {
       <section className="hero-editorial">
         <div className="hero-editorial-grid">
           <div className="hero-editorial-copy">
-            <div className="hero-copy-top">
+            <div className="hero-copy-top motion-enter-up">
               <p className="hero-meta-line tabular">
                 {cafe.cityPlaceholder} · {status.today.day}, {status.todayHours}
                 {status.confirmed ? ` · ${status.label}` : ''}
@@ -101,7 +102,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="hero-diptych">
+          <div className="hero-diptych motion-enter-photo">
             <img
               src={cafe.heroImage.src}
               alt={cafe.heroImage.alt}
@@ -135,33 +136,35 @@ export function HomePage() {
           </div>
 
           <div className="favourites-grid">
-            {favourites.map((item) => (
-              <figure key={item.id} className="favourite-figure">
-                <Link to={`/menu#${item.categoryId}`} className="favourite-link">
-                  <img
-                    src={item.photo.src}
-                    alt={item.photo.alt}
-                    width={item.photo.width}
-                    height={item.photo.height}
-                    className="favourite-image"
-                    style={
-                      item.photo.objectPosition
-                        ? { objectPosition: item.photo.objectPosition }
-                        : undefined
-                    }
-                    loading="lazy"
-                  />
-                </Link>
-                <figcaption>
-                  <span className="tag-favourite">House favourite</span>
-                  <div className="favourite-meta-row favourite-meta-oat">
-                    <Link to={`/menu#${item.categoryId}`} className="favourite-name-link">
-                      {item.name}
-                    </Link>
-                    <span className="favourite-price tabular">{item.price}</span>
-                  </div>
-                </figcaption>
-              </figure>
+            {favourites.map((item, index) => (
+              <Reveal key={item.id} delay={index * 70}>
+                <figure className="favourite-figure">
+                  <Link to={`/menu#${item.categoryId}`} className="favourite-link">
+                    <img
+                      src={item.photo.src}
+                      alt={item.photo.alt}
+                      width={item.photo.width}
+                      height={item.photo.height}
+                      className="favourite-image"
+                      style={
+                        item.photo.objectPosition
+                          ? { objectPosition: item.photo.objectPosition }
+                          : undefined
+                      }
+                      loading="lazy"
+                    />
+                  </Link>
+                  <figcaption>
+                    <span className="tag-favourite">House favourite</span>
+                    <div className="favourite-meta-row favourite-meta-oat">
+                      <Link to={`/menu#${item.categoryId}`} className="favourite-name-link">
+                        {item.name}
+                      </Link>
+                      <span className="favourite-price tabular">{item.price}</span>
+                    </div>
+                  </figcaption>
+                </figure>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -220,13 +223,17 @@ export function HomePage() {
             </p>
 
             <ul className="rhythm-list">
-              {dailyRhythm.map((slot) => (
-                <li key={slot.time} className="rhythm-row">
-                  <span className="rhythm-time tabular">{slot.time}</span>
-                  <span className="rhythm-content">
-                    <span className="rhythm-title">{slot.title}</span>
-                    <span className="rhythm-detail">{slot.detail}</span>
-                  </span>
+              {dailyRhythm.map((slot, index) => (
+                <li key={slot.time} className="rhythm-row-wrap">
+                  <Reveal delay={index * 65}>
+                    <div className="rhythm-row">
+                      <span className="rhythm-time tabular">{slot.time}</span>
+                      <span className="rhythm-content">
+                        <span className="rhythm-title">{slot.title}</span>
+                        <span className="rhythm-detail">{slot.detail}</span>
+                      </span>
+                    </div>
+                  </Reveal>
                 </li>
               ))}
             </ul>
@@ -242,16 +249,18 @@ export function HomePage() {
           </div>
 
           {featurePhoto && (
-            <figure className="home-rhythm-media">
-              <img
-                src={featurePhoto.src}
-                alt={featurePhoto.alt}
-                width={featurePhoto.width}
-                height={featurePhoto.height}
-                className="home-rhythm-photo"
-                loading="lazy"
-              />
-            </figure>
+            <Reveal variant="photo" delay={100}>
+              <figure className="home-rhythm-media">
+                <img
+                  src={featurePhoto.src}
+                  alt={featurePhoto.alt}
+                  width={featurePhoto.width}
+                  height={featurePhoto.height}
+                  className="home-rhythm-photo"
+                  loading="lazy"
+                />
+              </figure>
+            </Reveal>
           )}
         </div>
       </section>

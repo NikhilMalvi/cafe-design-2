@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CaretLeft, CaretRight, X } from '@phosphor-icons/react';
 import { PageMeta } from '../components/PageMeta';
+import { Reveal } from '../components/Reveal';
 import { cafe, getGalleryPhotos } from '../data/cafe';
 
 export function GalleryPage() {
@@ -113,11 +114,8 @@ export function GalleryPage() {
             </div>
 
             <div className="gallery-grid">
-              {group.photos.map((photo) => (
-                <div
-                  key={photo.id}
-                  className={`gallery-tile ${photo.spanClass}${photo.rowClass ? ` ${photo.rowClass}` : ''}${photo.mobileWide ? ' mobile-wide' : ''}`}
-                >
+              {group.photos.map((photo, index) => {
+                const tileInner = (
                   <button
                     ref={(el) => {
                       triggerRefs.current[photo.id] = el;
@@ -127,18 +125,36 @@ export function GalleryPage() {
                     onClick={() => openPhoto(photo.id)}
                     aria-label={`Open larger view: ${photo.caption}`}
                   >
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      width={photo.width}
-                      height={photo.height}
-                      style={{ aspectRatio: photo.displayRatio }}
-                      loading="lazy"
-                    />
+                    <span className="gallery-media-frame">
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        style={{ aspectRatio: photo.displayRatio }}
+                        loading="lazy"
+                      />
+                    </span>
                     <span className="gallery-caption">{photo.caption}</span>
                   </button>
-                </div>
-              ))}
+                );
+
+                return (
+                  <div
+                    key={photo.id}
+                    className={`gallery-tile ${photo.spanClass}${photo.rowClass ? ` ${photo.rowClass}` : ''}${photo.mobileWide ? ' mobile-wide' : ''}`}
+                  >
+                    {/* Animate only the main Food and drink section to keep motion selective */}
+                    {group.id === 'food-and-drink' ? (
+                      <Reveal variant="photo" delay={Math.min(index, 5) * 55}>
+                        {tileInner}
+                      </Reveal>
+                    ) : (
+                      tileInner
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </section>
         ))}

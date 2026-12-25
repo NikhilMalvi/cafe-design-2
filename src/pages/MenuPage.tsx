@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta';
+import { Reveal } from '../components/Reveal';
 import { cafe } from '../data/cafe';
 
 export function MenuPage() {
@@ -83,7 +84,7 @@ export function MenuPage() {
       {/* Standout White printed sheet sitting on Paper */}
       <section className="menu-sheet-wrap">
         <div className="container">
-          <div className="menu-sheet">
+          <div className="menu-sheet motion-enter-up">
             <div className="menu-sheet-header">
               <p className="menu-sheet-note">
                 {cafe.name} — {cafe.menuNotice}
@@ -104,19 +105,21 @@ export function MenuPage() {
                   {category.title}
                 </h2>
 
-                <img
-                  src={category.photo.src}
-                  alt={category.photo.alt}
-                  width={category.photo.width}
-                  height={category.photo.height}
-                  className="menu-category-photo"
-                  style={
-                    category.photo.objectPosition
-                      ? { objectPosition: category.photo.objectPosition }
-                      : undefined
-                  }
-                  loading="lazy"
-                />
+                <Reveal variant="photo">
+                  <img
+                    src={category.photo.src}
+                    alt={category.photo.alt}
+                    width={category.photo.width}
+                    height={category.photo.height}
+                    className="menu-category-photo"
+                    style={
+                      category.photo.objectPosition
+                        ? { objectPosition: category.photo.objectPosition }
+                        : undefined
+                    }
+                    loading="lazy"
+                  />
+                </Reveal>
 
                 <ul className="menu-list">
                   {category.items.map((item) => (

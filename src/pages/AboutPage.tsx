@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta';
+import { Reveal } from '../components/Reveal';
 import { cafe } from '../data/cafe';
 
 export function AboutPage() {
@@ -32,7 +33,7 @@ export function AboutPage() {
       {firstStory && (
         <section className="section-divider about-wide-story" id="story">
           <div className="container">
-            <figure className="about-chapter-figure">
+            <figure className="about-chapter-figure motion-enter-photo">
               <img
                 src={firstStory.photo.src}
                 alt={firstStory.photo.alt}
@@ -107,23 +108,25 @@ export function AboutPage() {
               {cafe.about.founders.map((person, index) => {
                 const craftPhoto = founderPhotos[index];
                 return (
-                  <article key={person.name} className="about-founder-item">
-                    {craftPhoto && (
-                      <img
-                        src={craftPhoto.src}
-                        alt={craftPhoto.alt}
-                        width={craftPhoto.width}
-                        height={craftPhoto.height}
-                        className="about-founder-photo"
-                        loading="lazy"
-                      />
-                    )}
-                    <div className="about-founder-meta">
-                      <h3>{person.name}</h3>
-                      <span className="founder-role">{person.role}</span>
-                    </div>
-                    <p className="founder-note">{person.note}</p>
-                  </article>
+                  <Reveal key={person.name} delay={index * 90}>
+                    <article className="about-founder-item">
+                      {craftPhoto && (
+                        <img
+                          src={craftPhoto.src}
+                          alt={craftPhoto.alt}
+                          width={craftPhoto.width}
+                          height={craftPhoto.height}
+                          className="about-founder-photo"
+                          loading="lazy"
+                        />
+                      )}
+                      <div className="about-founder-meta">
+                        <h3>{person.name}</h3>
+                        <span className="founder-role">{person.role}</span>
+                      </div>
+                      <p className="founder-note">{person.note}</p>
+                    </article>
+                  </Reveal>
                 );
               })}
             </div>
@@ -166,10 +169,14 @@ export function AboutPage() {
               <h2 id="timeline-heading">Timeline</h2>
             </div>
             <ol className="timeline-horizontal">
-              {cafe.about.timeline.map((entry) => (
-                <li key={`${entry.date}-${entry.text}`} className="timeline-h-item">
-                  <span className="timeline-h-year tabular">{entry.date}</span>
-                  <span className="timeline-h-text">{entry.text}</span>
+              {cafe.about.timeline.map((entry, index) => (
+                <li key={`${entry.date}-${entry.text}`}>
+                  <Reveal delay={index * 70}>
+                    <div className="timeline-h-item">
+                      <span className="timeline-h-year tabular">{entry.date}</span>
+                      <span className="timeline-h-text">{entry.text}</span>
+                    </div>
+                  </Reveal>
                 </li>
               ))}
             </ol>
