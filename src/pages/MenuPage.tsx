@@ -41,7 +41,10 @@ export function MenuPage() {
     if (link && link.parentElement) {
       const container = link.parentElement;
       const offsetLeft = link.offsetLeft - container.offsetLeft - 16;
-      if (offsetLeft < container.scrollLeft || offsetLeft + link.offsetWidth > container.scrollLeft + container.clientWidth) {
+      if (
+        offsetLeft < container.scrollLeft ||
+        offsetLeft + link.offsetWidth > container.scrollLeft + container.clientWidth
+      ) {
         container.scrollTo({ left: Math.max(0, offsetLeft), behavior: 'auto' });
       }
     }
@@ -61,7 +64,7 @@ export function MenuPage() {
         </div>
       </section>
 
-      {/* Sticky category jump links — scrolls sideways on phones */}
+      {/* Sticky category jump links */}
       <nav className="menu-nav-bar" aria-label="Menu categories">
         <div className="container">
           <div className="menu-nav-scroll">
@@ -81,16 +84,16 @@ export function MenuPage() {
         </div>
       </nav>
 
-      {/* Standout White printed sheet sitting on Paper */}
+      {/* Ivory printed menu folio on Parchment */}
       <section className="menu-sheet-wrap">
         <div className="container">
           <div className="menu-sheet motion-enter-up">
-            <div className="menu-sheet-header">
-              <p className="menu-sheet-note">
-                {cafe.name} — {cafe.menuNotice}
-              </p>
+            <div className="menu-folio-masthead">
+              <span className="menu-folio-meta mono">
+                {cafe.name} · Bengaluru · Tax inclusive
+              </span>
               <Link to="/contact#book" className="btn-text">
-                Book a table
+                Get in touch
               </Link>
             </div>
 
@@ -101,11 +104,16 @@ export function MenuPage() {
                 className="menu-category"
                 aria-labelledby={`${category.id}-heading`}
               >
-                <h2 id={`${category.id}-heading`} className="menu-category-title">
-                  {category.title}
-                </h2>
+                <div className="menu-category-head">
+                  <h2 id={`${category.id}-heading`} className="menu-category-title">
+                    {category.title}
+                  </h2>
+                  <span className="menu-category-count mono">
+                    {category.items.length} items
+                  </span>
+                </div>
 
-                <Reveal variant="photo">
+                <Reveal>
                   <img
                     src={category.photo.src}
                     alt={category.photo.alt}
@@ -121,16 +129,24 @@ export function MenuPage() {
                   />
                 </Reveal>
 
-                <ul className="menu-list">
+                <ul className="ledger-list">
                   {category.items.map((item) => (
-                    <li key={item.id} className="menu-item">
-                      <span className="menu-item-name">{item.name}</span>
-                      <span className="menu-item-price tabular">{item.price}</span>
+                    <li key={item.id} className="ledger-item">
+                      <div className="ledger-line">
+                        <span className="ledger-name">
+                          <span>{item.name}</span>
+                          {item.houseFavourite && (
+                            <span className="ledger-fav mono">Favourite</span>
+                          )}
+                        </span>
+                        <span className="ledger-dots" aria-hidden="true" />
+                        <span className="ledger-price mono">{item.price}</span>
+                      </div>
                       {item.description && (
-                        <span className="menu-item-desc">{item.description}</span>
+                        <p className="ledger-desc">{item.description}</p>
                       )}
                       {item.dietNote && (
-                        <span className="menu-item-diet">{item.dietNote}</span>
+                        <p className="ledger-diet">{item.dietNote}</p>
                       )}
                     </li>
                   ))}
@@ -140,10 +156,10 @@ export function MenuPage() {
 
             <div className="menu-sheet-footer">
               <p className="menu-sheet-note">
-                Diet and allergen notes appear only when confirmed by the cafe.
+                Diet and allergen notes appear only when confirmed by the cafe
               </p>
               <Link to="/contact#book" className="btn btn-primary">
-                Book a table
+                Get in touch
               </Link>
             </div>
           </div>

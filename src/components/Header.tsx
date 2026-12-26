@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { List, X } from '@phosphor-icons/react';
 import { cafe } from '../data/cafe';
+import { getOpenStatus } from '../utils/hours';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -22,6 +23,7 @@ export function Header({ menuOpen, onMenuOpenChange }: HeaderProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
   const { pathname } = useLocation();
+  const status = getOpenStatus(cafe.hours, cafe.timeZone);
 
   useEffect(() => {
     onMenuOpenChange(false);
@@ -88,23 +90,25 @@ export function Header({ menuOpen, onMenuOpenChange }: HeaderProps) {
                 </li>
               ))}
             </ul>
-            <Link to="/contact#book" className="btn btn-primary">
-              Book a table
-            </Link>
           </nav>
 
-          <button
-            ref={triggerRef}
-            type="button"
-            className="menu-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            aria-label="Open menu"
-            onClick={() => onMenuOpenChange(true)}
-          >
-            <List size={20} weight="regular" aria-hidden="true" />
-            <span>Menu</span>
-          </button>
+          <div className="header-right">
+            <Link to="/contact#book" className="btn btn-ink desktop-cta">
+              Get in touch
+            </Link>
+            <button
+              ref={triggerRef}
+              type="button"
+              className="menu-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label="Open menu"
+              onClick={() => onMenuOpenChange(true)}
+            >
+              <List size={18} weight="regular" aria-hidden="true" />
+              <span>Menu</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -128,7 +132,7 @@ export function Header({ menuOpen, onMenuOpenChange }: HeaderProps) {
             aria-label="Close menu"
             onClick={() => onMenuOpenChange(false)}
           >
-            <X size={20} weight="regular" aria-hidden="true" />
+            <X size={18} weight="regular" aria-hidden="true" />
             <span>Close</span>
           </button>
         </div>
@@ -156,8 +160,12 @@ export function Header({ menuOpen, onMenuOpenChange }: HeaderProps) {
             className="btn btn-primary"
             onClick={() => onMenuOpenChange(false)}
           >
-            Book a table
+            Get in touch
           </Link>
+          <p className="mobile-menu-meta mono">
+            {status.today.day} · {status.todayHours}
+            {status.confirmed ? ` · ${status.label}` : ''}
+          </p>
           <p className="mobile-menu-meta">{cafe.address}</p>
         </div>
       </div>

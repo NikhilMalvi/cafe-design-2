@@ -12,46 +12,44 @@ export function Footer() {
   };
 
   return (
-    <footer className="site-footer surface-espresso">
-      {/* Subtle oversized brand wordmark positioned behind the Visit column */}
+    <footer className="site-footer surface-dark">
+      {/* Understated architectural watermark behind Visit column */}
       <span className="footer-watermark" aria-hidden="true">
         {cafe.name}
       </span>
 
       <div className="container footer-inner">
-        {/* Top invitation band */}
         <div className="footer-top-band">
           <div className="footer-top-copy">
             <h2 className="footer-headline">
-              Drop by for morning coffee, or save a table.
+              Visit {cafe.name} on 12th Main
             </h2>
-            <p className="footer-live-line tabular">
+            <p className="footer-live-line mono">
               {status.confirmed && status.isOpen && (
                 <span className="footer-status-dot is-open" aria-hidden="true" />
               )}
               <span>
-                {status.today.day}: {status.todayHours}
+                {status.today.day} · {status.todayHours}
                 {status.confirmed ? ` · ${status.label}` : ''}
               </span>
             </p>
           </div>
 
           <div className="footer-top-actions">
-            <Link to="/contact#book" className="btn btn-cream">
-              Book a table
+            <Link to="/contact#book" className="btn btn-ivory">
+              Send a message
             </Link>
             <Link to="/menu" className="footer-nav-link">
-              See the menu
+              View the menu
             </Link>
           </div>
         </div>
 
-        {/* 3-column utility directory sitting over the watermark */}
         <div className="footer-directory">
           <div className="footer-col">
-            <h3 className="footer-heading">Visit</h3>
+            <h3 className="footer-heading mono">Visit</h3>
             <p className="footer-text">{cafe.address}</p>
-            <p className="footer-meta-line">{cafe.cityPlaceholder}</p>
+            <p className="footer-meta-line mono">{cafe.cityPlaceholder}</p>
             <div className="footer-link-row">
               {cafe.mapsUrl ? (
                 <a
@@ -61,7 +59,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                 >
                   <span>Get directions</span>
-                  <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
+                  <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                 </a>
               ) : (
                 <Link className="footer-nav-link" to="/contact#directions">
@@ -72,18 +70,18 @@ export function Footer() {
           </div>
 
           <div className="footer-col">
-            <h3 className="footer-heading">Contact</h3>
+            <h3 className="footer-heading mono">Contact</h3>
             <ul className="footer-list">
               <li>
                 {cafe.phone ? (
                   <a
-                    className="footer-nav-link tabular"
+                    className="footer-nav-link mono"
                     href={`tel:${cafe.phone.replace(/\s+/g, '')}`}
                   >
                     {cafe.phone}
                   </a>
                 ) : (
-                  <span className="footer-text tabular">{cafe.phonePlaceholder}</span>
+                  <span className="footer-text mono">{cafe.phonePlaceholder}</span>
                 )}
               </li>
               {cafe.email && (
@@ -103,7 +101,7 @@ export function Footer() {
                   >
                     <InstagramLogo size={16} weight="regular" aria-hidden="true" />
                     <span>{cafe.instagramHandle || 'Instagram'}</span>
-                    <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+                    <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                   </a>
                 </li>
               )}
@@ -111,7 +109,7 @@ export function Footer() {
           </div>
 
           <div className="footer-col">
-            <h3 className="footer-heading">Explore</h3>
+            <h3 className="footer-heading mono">Explore</h3>
             <ul className="footer-sitemap">
               <li>
                 <Link className="footer-nav-link" to="/">
@@ -140,26 +138,25 @@ export function Footer() {
               </li>
               <li>
                 <Link className="footer-nav-link" to="/contact#book">
-                  Book a table
+                  Message
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom strip */}
         <div className="footer-bottom">
-          <span>
+          <span className="mono">
             © {year} {cafe.name}
           </span>
           <button
             type="button"
-            className="footer-top-btn"
+            className="footer-top-btn mono"
             onClick={handleBackToTop}
             aria-label="Back to top"
           >
             <span>Back to top</span>
-            <ArrowUp size={15} weight="regular" aria-hidden="true" />
+            <ArrowUp size={16} weight="regular" aria-hidden="true" />
           </button>
         </div>
       </div>

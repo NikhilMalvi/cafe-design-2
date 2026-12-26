@@ -3,8 +3,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 interface RevealProps {
   children: ReactNode;
   className?: string;
-  /** Animation flavor: soft upward settle or gentle image scale-in */
-  variant?: 'rise' | 'photo';
   /** Delay in ms for restrained sibling staggers */
   delay?: number;
 }
@@ -14,12 +12,7 @@ interface RevealProps {
  * Stays immediately visible if prefers-reduced-motion is enabled or
  * IntersectionObserver is unavailable.
  */
-export function Reveal({
-  children,
-  className = '',
-  variant = 'rise',
-  delay = 0,
-}: RevealProps) {
+export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return true;
@@ -40,8 +33,8 @@ export function Reveal({
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -32px 0px',
+        threshold: 0.05,
+        rootMargin: '0px 0px -8px 0px',
       },
     );
 
@@ -49,9 +42,7 @@ export function Reveal({
     return () => observer.disconnect();
   }, [visible]);
 
-  const classes = `reveal reveal-${variant}${visible ? ' is-visible' : ''}${
-    className ? ` ${className}` : ''
-  }`;
+  const classes = `reveal${visible ? ' is-visible' : ''}${className ? ` ${className}` : ''}`;
 
   return (
     <div

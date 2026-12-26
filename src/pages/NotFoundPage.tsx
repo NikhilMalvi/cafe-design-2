@@ -12,9 +12,10 @@ export function NotFoundPage() {
 
       <section className="not-found">
         <div className="container motion-enter-up">
+          <p className="not-found-code mono">404</p>
           <h1>Page not found</h1>
           <p className="not-found-lead">
-            That page could not be found. Go back home or open the menu.
+            The link may be old or mistyped. Head back home or open the menu.
           </p>
           <div className="actions-row">
             <Link to="/" className="btn btn-primary">

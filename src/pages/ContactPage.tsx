@@ -144,39 +144,43 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
         description={`Opening hours, address, directions, contact form, and direct details for ${cafe.name}.`}
       />
 
-      {/* Editorial masthead with live status & jump to contact form */}
-      <section className="contact-masthead">
+      <section className="page-intro">
         <div className="container">
           <div className="contact-masthead-grid">
             <div>
               <h1>Contact</h1>
               <p className="page-intro-lead">
-                Hours, directions, and a quick way to get in touch.
+                Hours, directions, and a quick way to get in touch
               </p>
             </div>
 
             <div className="contact-status-strip">
-              <p className="contact-status-label tabular">
-                {status.today.day}, {status.todayHours}
-                {status.confirmed ? ` · ${status.label}` : ''}
+              <p className="contact-status-label mono">
+                {status.confirmed && status.isOpen && (
+                  <span className="status-inline-dot is-open" aria-hidden="true" />
+                )}
+                <span>
+                  {status.today.day}, {status.todayHours}
+                  {status.confirmed ? ` · ${status.label}` : ''}
+                </span>
               </p>
               <a href="#book" className="btn-text">
                 <span>Send a message</span>
-                <ArrowDown size={15} weight="regular" aria-hidden="true" />
+                <ArrowDown size={16} weight="regular" aria-hidden="true" />
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="container" style={{ paddingBottom: 'var(--section-gap)' }}>
-        {/* 1. Compressed horizontal 7-day opening hours strip */}
+      <div className="container page-bottom-space">
+        {/* Compact horizontal 7-day opening hours strip */}
         <section className="contact-hours-compact" id="hours" aria-labelledby="hours-heading">
           <div className="hours-compact-top">
             <h2 id="hours-heading" className="hours-compact-title">
               Opening hours
             </h2>
-            <p className="hours-compact-tz">
+            <p className="hours-compact-tz mono">
               {cafeNow.usingCafeTimeZone ? cafe.cityPlaceholder : cafe.timeZonePlaceholder}
             </p>
           </div>
@@ -192,21 +196,21 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                 >
                   <span className="hours-strip-day">
                     <span>{entry.day.slice(0, 3)}</span>
-                    {isToday && <span className="hours-strip-today">Today</span>}
+                    {isToday && <span className="hours-strip-today mono">Today</span>}
                   </span>
-                  <span className="hours-strip-time tabular">{formatDayHours(entry)}</span>
+                  <span className="hours-strip-time mono">{formatDayHours(entry)}</span>
                 </li>
               );
             })}
           </ul>
         </section>
 
-        {/* 2. Address with "Get directions" button + street photo */}
+        {/* Address and storefront photo */}
         <section className="contact-block" id="directions" aria-labelledby="address-heading">
           <div className="contact-block-heading">
             <h2 id="address-heading">Address</h2>
             <p className="contact-address-large">{cafe.address}</p>
-            <div style={{ marginTop: 'var(--space-28)' }}>
+            <div className="contact-directions-action">
               {cafe.mapsUrl ? (
                 <a
                   href={cafe.mapsUrl}
@@ -228,7 +232,7 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                   </button>
                   {mapsNotice && (
                     <p className="placeholder-note" role="status">
-                      Google Maps link pending confirmation.
+                      Google Maps link pending confirmation
                     </p>
                   )}
                 </>
@@ -236,7 +240,7 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
             </div>
           </div>
 
-          <Reveal variant="photo">
+          <Reveal>
             <figure className="contact-location-figure">
               <img
                 src={cafe.about.locationPhoto.src}
@@ -246,12 +250,12 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                 className="contact-location-photo"
                 loading="lazy"
               />
-              <figcaption className="gallery-caption">{cafe.cityPlaceholder}</figcaption>
+              <figcaption className="gallery-caption mono">{cafe.cityPlaceholder}</figcaption>
             </figure>
           </Reveal>
         </section>
 
-        {/* 3. General Contact form (keeps id="book" so existing nav links land here cleanly) */}
+        {/* General contact form (keeps ref + id="book" for nav links and mobile bar auto-hide) */}
         <section
           ref={bookingRef}
           className="contact-booking-band booking-section"
@@ -330,7 +334,7 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                       onChange={(e) => updateField('phone', e.target.value)}
                       aria-invalid={Boolean(errors.phone)}
                       aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
-                      className="field-input tabular"
+                      className="field-input mono"
                     />
                     {errors.phone && (
                       <span id="contact-phone-error" className="field-error" role="alert">
@@ -393,13 +397,12 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                   className="booking-confirmation motion-enter-up"
                   role="status"
                   aria-live="polite"
-                  style={{ marginTop: 'var(--space-28)' }}
                 >
                   <h3>Message ready</h3>
                   <p>
                     Send your message via WhatsApp or email below. We will reply once the cafe receives it.
                   </p>
-                  <pre className="booking-message-preview">{submission.formattedMessage}</pre>
+                  <pre className="booking-message-preview mono">{submission.formattedMessage}</pre>
                   <div className="actions-row">
                     {submission.whatsappUrl && (
                       <a
@@ -424,12 +427,12 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
           </div>
         </section>
 
-        {/* 4. Common questions */}
+        {/* Common questions */}
         {cafe.faqs.length > 0 && (
           <section className="contact-block" id="questions" aria-labelledby="faq-heading">
             <div className="contact-block-heading">
               <h2 id="faq-heading">Common questions</h2>
-              <p className="contact-subcopy tabular">
+              <p className="contact-subcopy mono">
                 {cafe.faqs.length} {cafe.faqs.length === 1 ? 'question' : 'questions'}
               </p>
             </div>
@@ -447,11 +450,9 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                       id={`faq-trigger-${index}`}
                       onClick={() => setOpenFaqIndex(isOpen ? null : index)}
                     >
-                      <span className="faq-trigger-text">
-                        <span>{faq.question}</span>
-                      </span>
+                      <span className="faq-trigger-text">{faq.question}</span>
                       <Plus
-                        size={18}
+                        size={16}
                         weight="regular"
                         className="faq-plus-icon"
                         aria-hidden="true"
@@ -474,7 +475,7 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
           </section>
         )}
 
-        {/* 5. Direct contact */}
+        {/* Direct contact */}
         <section className="contact-direct-section" id="details" aria-labelledby="details-heading">
           <div className="section-heading-row">
             <h2 id="details-heading">Direct contact</h2>
@@ -482,8 +483,8 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
 
           <div className="direct-grid">
             <div className="direct-card">
-              <span className="direct-card-label">Phone</span>
-              <div className="direct-card-value tabular">
+              <span className="direct-card-label mono">Phone</span>
+              <div className="direct-card-value mono">
                 {cafe.phone ? (
                   <a href={`tel:${cafe.phone.replace(/\s+/g, '')}`} className="direct-card-link">
                     {cafe.phone}
@@ -495,7 +496,7 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
             </div>
 
             <div className="direct-card">
-              <span className="direct-card-label">Email</span>
+              <span className="direct-card-label mono">Email</span>
               <div className="direct-card-value">
                 {cafe.email ? (
                   <a href={`mailto:${cafe.email}`} className="direct-card-link">
@@ -508,7 +509,7 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
             </div>
 
             <div className="direct-card">
-              <span className="direct-card-label">Instagram</span>
+              <span className="direct-card-label mono">Instagram</span>
               <div className="direct-card-value">
                 {cafe.instagramUrl ? (
                   <a
@@ -517,9 +518,9 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                     rel="noopener noreferrer"
                     className="direct-card-link"
                   >
-                    <InstagramLogo size={18} weight="regular" aria-hidden="true" />
+                    <InstagramLogo size={16} weight="regular" aria-hidden="true" />
                     <span>{cafe.instagramHandle || 'Follow on Instagram'}</span>
-                    <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
+                    <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                   </a>
                 ) : (
                   cafe.instagramPlaceholder

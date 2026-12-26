@@ -93,7 +93,7 @@ export interface FaqEntry {
 export const cafe = {
   name: 'Alder',
   headline: 'Coffee, bread, and morning light',
-  tagline: 'An independent coffee room and morning bakery on 12th Main, Indiranagar.',
+  tagline: 'An independent coffee room and morning bakery on 12th Main, Indiranagar',
   cityPlaceholder: 'Bengaluru, IST',
   timeZone: 'Asia/Kolkata' as string | null,
   timeZonePlaceholder: 'Asia/Kolkata',
@@ -113,9 +113,9 @@ export const cafe = {
   instagramHandle: '@aldercafe.example',
   instagramPlaceholder: '@aldercafe.example',
 
-  currencyNote: 'All prices are in Indian rupees (₹), inclusive of tax.',
+  currencyNote: 'Prices in Indian rupees (₹), inclusive of tax',
   menuNotice: 'Menu prices in ₹',
-  galleryNotice: 'Inside the room, across the counter, and out on the pavement.',
+  galleryNotice: 'Inside the room, across the counter, and out on the pavement',
 
   hours: [
     { day: 'Monday', dayIndex: 1, open: null, close: null, closed: true },
@@ -352,7 +352,7 @@ export const cafe = {
   ] as MenuCategory[],
 
   about: {
-    intro: 'A daylight coffee room and morning bakery on 12th Main, built for unhurried mornings.',
+    intro: 'A daylight coffee room and morning bakery on 12th Main',
     storyBlocks: [
       {
         id: 'story-1',

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpenText, CalendarBlank, MapPin } from '@phosphor-icons/react';
+import { BookOpenText, EnvelopeSimple, MapPin } from '@phosphor-icons/react';
 import { cafe } from '../data/cafe';
 
 interface MobileActionBarProps {
@@ -45,8 +45,8 @@ export function MobileActionBar({ hidden }: MobileActionBarProps) {
         className="phone-action-item"
         tabIndex={hidden ? -1 : undefined}
       >
-        <CalendarBlank size={18} weight="regular" aria-hidden="true" />
-        <span>Book</span>
+        <EnvelopeSimple size={18} weight="regular" aria-hidden="true" />
+        <span>Contact</span>
       </Link>
     </nav>
   );
