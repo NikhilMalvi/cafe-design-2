@@ -23,6 +23,7 @@ export function HomePage() {
   ].filter((photo): photo is NonNullable<typeof photo> => Boolean(photo));
 
   const heroSecondaryPhoto = cafe.galleryGroups[1]?.photos[5]; // food-iced-tall
+  const heroHandsPhoto = cafe.galleryGroups[1]?.photos[2]; // food-hands
   const featurePhoto = cafe.galleryGroups[1]?.photos[0]; // food-cups-circle
 
   const proofPoints = [
@@ -57,16 +58,19 @@ export function HomePage() {
         description={`Opening hours, house favourites, menu preview, directions, and contact details for ${cafe.name}.`}
       />
 
-      {/* Asymmetric split hero on Parchment with sunlit photo diptych */}
-      <section className="hero-editorial">
-        <div className="hero-editorial-grid">
-          <div className="hero-editorial-copy">
-            <div className="hero-copy-top motion-enter-up">
-              <p className="hero-eyebrow mono">12th Main, Indiranagar</p>
-              <h1 className="hero-title">{cafe.headline}</h1>
-              <p className="home-tagline">{cafe.tagline}</p>
+      {/* Monumental poster masthead + stepped 3-frame architectural collage */}
+      <section className="hero-poster">
+        <div className="container">
+          <div className="hero-poster-top motion-enter-up">
+            <div className="hero-poster-headline">
+              <p className="hero-eyebrow mono">12th Main, Indiranagar · Est. 2024</p>
+              <h1 className="hero-poster-title">{cafe.headline}</h1>
+            </div>
+
+            <div className="hero-poster-aside">
+              <p className="hero-poster-tagline">{cafe.tagline}</p>
               <div className="actions-row">
-                <Link to="/menu" className="btn btn-primary">
+                <Link to="/menu" className="btn btn-primary btn-lg">
                   See the menu
                 </Link>
                 <Link to="/contact#hours" className="btn-text">
@@ -75,66 +79,78 @@ export function HomePage() {
                 </Link>
               </div>
             </div>
+          </div>
 
-            <div className="hero-facts-bar">
-              <div className="hero-fact-cell">
-                <span className="fact-block-label mono">
-                  Today · {status.today.day.slice(0, 3)}
-                </span>
-                <span className="hero-fact-value mono hero-fact-nowrap">
-                  {status.todayHours}
-                </span>
-              </div>
-              <div className="hero-fact-cell">
-                <span className="fact-block-label mono">Status</span>
-                <span className="hero-fact-value">
+          <div className="hero-collage motion-enter-photo">
+            <figure className="hero-collage-anchor">
+              <img
+                src={cafe.heroImage.src}
+                alt={cafe.heroImage.alt}
+                width={cafe.heroImage.width}
+                height={cafe.heroImage.height}
+                className="hero-collage-img"
+                style={{ objectPosition: '32% 56%' }}
+                fetchPriority="high"
+              />
+            </figure>
+
+            {heroSecondaryPhoto && (
+              <figure className="hero-collage-tall">
+                <img
+                  src={heroSecondaryPhoto.src}
+                  alt={heroSecondaryPhoto.alt}
+                  width={heroSecondaryPhoto.width}
+                  height={heroSecondaryPhoto.height}
+                  className="hero-collage-img"
+                  fetchPriority="high"
+                />
+                <figcaption className="hero-collage-caption mono">
+                  <span>Today · {status.today.day.slice(0, 3)}</span>
+                  <span>{status.todayHours}</span>
+                </figcaption>
+              </figure>
+            )}
+
+            <div className="hero-collage-stack">
+              <div className="hero-live-tile surface-dark">
+                <span className="hero-live-label mono">
                   {status.confirmed && status.isOpen && (
-                    <span className="status-inline-dot is-open" aria-hidden="true" />
+                    <span className="hero-live-dot is-open" aria-hidden="true" />
                   )}
                   <span>{status.confirmed ? status.label : cafe.cityPlaceholder}</span>
                 </span>
-              </div>
-              <div className="hero-fact-cell">
-                <span className="fact-block-label mono">Directions</span>
+                <p className="hero-live-address">14, 12th Main Road</p>
                 {cafe.mapsUrl ? (
                   <a
                     href={cafe.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hero-fact-link"
+                    className="hero-live-link"
                   >
                     <span>Google Maps</span>
                     <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                   </a>
                 ) : (
-                  <Link to="/contact#directions" className="hero-fact-link">
-                    Get directions
+                  <Link to="/contact#directions" className="hero-live-link">
+                    <span>Get directions</span>
+                    <ArrowRight size={16} weight="regular" aria-hidden="true" />
                   </Link>
                 )}
               </div>
-            </div>
-          </div>
 
-          <div className="hero-diptych motion-enter-photo">
-            <img
-              src={cafe.heroImage.src}
-              alt={cafe.heroImage.alt}
-              width={cafe.heroImage.width}
-              height={cafe.heroImage.height}
-              className="hero-diptych-main"
-              style={{ objectPosition: '32% 56%' }}
-              fetchPriority="high"
-            />
-            {heroSecondaryPhoto && (
-              <img
-                src={heroSecondaryPhoto.src}
-                alt={heroSecondaryPhoto.alt}
-                width={heroSecondaryPhoto.width}
-                height={heroSecondaryPhoto.height}
-                className="hero-diptych-side"
-                fetchPriority="high"
-              />
-            )}
+              {heroHandsPhoto && (
+                <figure className="hero-collage-detail">
+                  <img
+                    src={heroHandsPhoto.src}
+                    alt={heroHandsPhoto.alt}
+                    width={heroHandsPhoto.width}
+                    height={heroHandsPhoto.height}
+                    className="hero-collage-img"
+                    fetchPriority="high"
+                  />
+                </figure>
+              )}
+            </div>
           </div>
         </div>
       </section>
