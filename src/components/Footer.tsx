@@ -8,7 +8,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   };
 
   return (

@@ -7,8 +7,25 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: calc(var(--header-height) + var(--space-48));
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1907,6 +1924,12 @@ p {
   width: auto;
   height: auto;
   object-fit: contain;
+  transform: scale(0.985);
+  transition: transform var(--duration-soft) var(--ease);
+}
+
+.lightbox.is-open .lightbox-image {
+  transform: scale(1);
 }
 
 .lightbox-footer {
@@ -2241,6 +2264,12 @@ textarea.field-input {
   font-size: var(--text-small);
   line-height: var(--leading-small);
   color: var(--color-secondary);
+  opacity: 0;
+  transition: opacity var(--duration-soft) var(--ease);
+}
+
+.faq-item.is-open .faq-answer {
+  opacity: 1;
 }
 
 /* Direct contact */
@@ -2550,13 +2579,13 @@ textarea.field-input {
 }
 
 /* -------------------------------------------------------------------------- */
-/* MOTION — single curve, calm 10px rise, zero scaling zoom                   */
+/* MOTION — silky GPU-only curve, light layer budget, reduced-motion safe     */
 /* -------------------------------------------------------------------------- */
 
 @keyframes enterUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -2567,9 +2596,11 @@ textarea.field-input {
 @keyframes enterFade {
   from {
     opacity: 0;
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -2583,14 +2614,16 @@ textarea.field-input {
 
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 10px, 0);
+  transform: translate3d(0, 14px, 0);
   transition: opacity var(--duration-enter) var(--ease),
     transform var(--duration-enter) var(--ease);
+  will-change: opacity, transform;
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2604,12 +2637,15 @@ textarea.field-input {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    will-change: auto;
   }
 
   .btn,
   .favourite-link,
   .home-strip-frame,
   .gallery-media-frame,
+  .lightbox-image,
+  .faq-answer,
   .faq-plus-icon,
   .faq-panel,
   .phone-action-bar {

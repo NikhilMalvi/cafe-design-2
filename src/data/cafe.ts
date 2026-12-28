@@ -1,17 +1,17 @@
-import insideBar from '../assets/images/inside-bar.jpg';
-import insideWindow from '../assets/images/inside-window.jpg';
-import insideTables from '../assets/images/inside-tables.jpg';
-import favSlateCups from '../assets/images/fav-slate-cups.jpg';
-import favCroissant from '../assets/images/fav-croissant.jpg';
-import favPourover from '../assets/images/fav-pourover.jpg';
-import menuCoffee from '../assets/images/menu-coffee.jpg';
-import menuCold from '../assets/images/menu-cold.jpg';
-import menuPlates from '../assets/images/menu-plates.jpg';
-import foodCupsCircle from '../assets/images/food-cups-circle.jpg';
-import foodSourdough from '../assets/images/food-sourdough.jpg';
-import foodIcedTall from '../assets/images/food-iced-tall.jpg';
-import foodHands from '../assets/images/food-hands.jpg';
-import outsideStreet from '../assets/images/outside-street.jpg';
+import insideBar from '../assets/images/inside-bar.webp';
+import insideWindow from '../assets/images/inside-window.webp';
+import insideTables from '../assets/images/inside-tables.webp';
+import favSlateCups from '../assets/images/fav-slate-cups.webp';
+import favCroissant from '../assets/images/fav-croissant.webp';
+import favPourover from '../assets/images/fav-pourover.webp';
+import menuCoffee from '../assets/images/menu-coffee.webp';
+import menuCold from '../assets/images/menu-cold.webp';
+import menuPlates from '../assets/images/menu-plates.webp';
+import foodCupsCircle from '../assets/images/food-cups-circle.webp';
+import foodSourdough from '../assets/images/food-sourdough.webp';
+import foodIcedTall from '../assets/images/food-iced-tall.webp';
+import foodHands from '../assets/images/food-hands.webp';
+import outsideStreet from '../assets/images/outside-street.webp';
 import type { OpeningDay } from '../utils/hours';
 
 export interface PhotoAsset {
@@ -130,8 +130,8 @@ export const cafe = {
   heroImage: {
     src: insideWindow,
     alt: 'Round wooden cafe table by glass windows with French press coffee pot, ceramic cups, and terracotta plant in daylight',
-    width: 1400,
-    height: 933,
+    width: 1200,
+    height: 800,
     objectPosition: 'center 56%',
   } satisfies PhotoAsset,
 
@@ -140,8 +140,8 @@ export const cafe = {
     photo: {
       src: insideBar,
       alt: 'Espresso counter with wooden drawers, warm pendant bulbs, and shelves of cups behind the bar',
-      width: 1400,
-      height: 788,
+      width: 1280,
+      height: 720,
       objectPosition: 'center 42%',
     },
   },
@@ -153,8 +153,8 @@ export const cafe = {
       photo: {
         src: menuCoffee,
         alt: 'Overhead view of espresso portafilters, roasted beans, ground coffee, and a latte cup on wooden boards',
-        width: 1400,
-        height: 933,
+        width: 1080,
+        height: 720,
         objectPosition: 'center 52%',
       },
       items: [
@@ -168,8 +168,8 @@ export const cafe = {
           favouritePhoto: {
             src: favSlateCups,
             alt: 'Slate-blue ceramic cups with latte art on a dark wooden table beside greenery',
-            width: 1400,
-            height: 2100,
+            width: 900,
+            height: 1350,
             objectPosition: 'center 76%',
           },
         },
@@ -182,8 +182,8 @@ export const cafe = {
           favouritePhoto: {
             src: favPourover,
             alt: 'Hand-pouring water from a gooseneck kettle into a glass pour-over coffee carafe',
-            width: 1400,
-            height: 933,
+            width: 1080,
+            height: 720,
             objectPosition: 'center 46%',
           },
         },
@@ -221,8 +221,8 @@ export const cafe = {
       photo: {
         src: menuCold,
         alt: 'Clear glass of iced coffee swirling with milk on a stone counter',
-        width: 1400,
-        height: 935,
+        width: 1080,
+        height: 721,
         objectPosition: 'center 44%',
       },
       items: [
@@ -265,8 +265,8 @@ export const cafe = {
       photo: {
         src: favCroissant,
         alt: 'Flaky golden croissants resting on a dark slate board',
-        width: 1400,
-        height: 1120,
+        width: 1080,
+        height: 864,
         objectPosition: 'center 68%',
       },
       items: [
@@ -280,8 +280,8 @@ export const cafe = {
           favouritePhoto: {
             src: favCroissant,
             alt: 'Flaky golden croissants resting on a dark slate board',
-            width: 1400,
-            height: 1120,
+            width: 1080,
+            height: 864,
             objectPosition: 'center 66%',
           },
         },
@@ -314,8 +314,8 @@ export const cafe = {
       photo: {
         src: menuPlates,
         alt: 'Toasted sourdough topped with avocado and a fried egg on a white ceramic plate',
-        width: 1400,
-        height: 1400,
+        width: 1080,
+        height: 1080,
         objectPosition: 'center 46%',
       },
       items: [
@@ -361,8 +361,8 @@ export const cafe = {
         photo: {
           src: insideBar,
           alt: 'Espresso counter with wooden drawers, warm pendant bulbs, and shelves behind the machine',
-          width: 1400,
-          height: 788,
+          width: 1280,
+          height: 720,
         },
       },
       {
@@ -372,8 +372,8 @@ export const cafe = {
         photo: {
           src: insideTables,
           alt: 'Long wooden tables beside tall windows inside a daylight cafe',
-          width: 1600,
-          height: 1067,
+          width: 1200,
+          height: 800,
         },
       },
     ] as StoryBlock[],
@@ -414,15 +414,15 @@ export const cafe = {
     leadPhoto: {
       src: favSlateCups,
       alt: 'Slate-blue ceramic cups with latte art arranged on a wooden table beside greenery',
-      width: 1400,
-      height: 2100,
+      width: 900,
+      height: 1350,
       objectPosition: 'center 72%',
     } satisfies PhotoAsset,
     locationPhoto: {
       src: outsideStreet,
       alt: 'Outdoor cafe tables and chairs along the pavement beside the storefront',
-      width: 1400,
-      height: 933,
+      width: 1200,
+      height: 800,
     } satisfies PhotoAsset,
     timeline: [
       { date: '2022', text: 'First weekend pour-over bar hosted inside a neighbouring bookshop.' },
@@ -441,8 +441,8 @@ export const cafe = {
           id: 'g-inside-1',
           src: insideWindow,
           alt: 'Round window table with French press coffee pot and ceramic cups in natural light',
-          width: 1400,
-          height: 933,
+          width: 1200,
+          height: 800,
           caption: 'Window table',
           spanClass: 'span-7',
           rowClass: 'row-mid',
@@ -453,8 +453,8 @@ export const cafe = {
           id: 'g-inside-2',
           src: insideBar,
           alt: 'Espresso bar counter with wooden drawers and warm pendant lights',
-          width: 1400,
-          height: 788,
+          width: 1280,
+          height: 720,
           caption: 'Coffee bar',
           spanClass: 'span-5',
           rowClass: 'row-mid',
@@ -464,8 +464,8 @@ export const cafe = {
           id: 'g-inside-3',
           src: insideTables,
           alt: 'Long wooden tables beside tall windows inside a cafe',
-          width: 1600,
-          height: 1067,
+          width: 1200,
+          height: 800,
           caption: 'Main tables',
           spanClass: 'span-12',
           rowClass: 'row-wide',
@@ -482,8 +482,8 @@ export const cafe = {
           id: 'g-food-1',
           src: foodCupsCircle,
           alt: 'Eight stoneware cups showing coffee from dark espresso to steamed milk on concrete',
-          width: 1400,
-          height: 2100,
+          width: 900,
+          height: 1350,
           caption: 'Espresso to milk',
           spanClass: 'span-4',
           rowClass: 'row-tall',
@@ -493,8 +493,8 @@ export const cafe = {
           id: 'g-food-2',
           src: favPourover,
           alt: 'Pour-over filter coffee brewing into a glass carafe by a window',
-          width: 1400,
-          height: 933,
+          width: 1080,
+          height: 720,
           caption: 'Hand-poured filter',
           spanClass: 'span-8',
           rowClass: 'row-tall',
@@ -504,8 +504,8 @@ export const cafe = {
           id: 'g-food-3',
           src: foodHands,
           alt: 'Overhead view of ceramic latte cups and iced coffee above a wooden table',
-          width: 1400,
-          height: 933,
+          width: 1080,
+          height: 720,
           caption: 'Morning table',
           spanClass: 'span-6',
           rowClass: 'row-mid',
@@ -516,8 +516,8 @@ export const cafe = {
           id: 'g-food-4',
           src: foodSourdough,
           alt: 'Crusty sourdough loaves on a wooden table',
-          width: 1400,
-          height: 931,
+          width: 1024,
+          height: 681,
           caption: 'Sourdough loaves',
           spanClass: 'span-6',
           rowClass: 'row-mid',
@@ -527,8 +527,8 @@ export const cafe = {
           id: 'g-food-5',
           src: favCroissant,
           alt: 'Flaky croissants on a dark slate board',
-          width: 1400,
-          height: 1120,
+          width: 1080,
+          height: 864,
           caption: 'Morning pastry',
           spanClass: 'span-8',
           rowClass: 'row-tall',
@@ -538,8 +538,8 @@ export const cafe = {
           id: 'g-food-6',
           src: foodIcedTall,
           alt: 'Iced coffee swirling with milk in a tall glass on a wooden counter',
-          width: 1400,
-          height: 2100,
+          width: 900,
+          height: 1350,
           caption: 'Iced coffee',
           spanClass: 'span-4',
           rowClass: 'row-tall',
@@ -555,8 +555,8 @@ export const cafe = {
           id: 'g-outside-1',
           src: outsideStreet,
           alt: 'Outdoor cafe tables and chairs along a stone pavement',
-          width: 1400,
-          height: 933,
+          width: 1200,
+          height: 800,
           caption: 'Street seating',
           spanClass: 'span-12',
           rowClass: 'row-wide',

@@ -196,6 +196,7 @@ export function HomePage() {
                           : undefined
                       }
                       loading="lazy"
+                      decoding="async"
                     />
                   </Link>
                   <figcaption className="favourite-caption">
@@ -226,6 +227,7 @@ export function HomePage() {
                   height={featurePhoto.height}
                   className="home-rhythm-photo"
                   loading="lazy"
+                  decoding="async"
                 />
               </figure>
             </Reveal>
@@ -322,6 +324,7 @@ export function HomePage() {
                       : undefined
                   }
                   loading="lazy"
+                  decoding="async"
                 />
               </figure>
 
@@ -375,6 +378,7 @@ export function HomePage() {
                 : undefined
             }
             loading="lazy"
+            decoding="async"
           />
 
           <div className="home-about-body">
@@ -429,6 +433,7 @@ export function HomePage() {
                     height={photo.height}
                     className="home-strip-image"
                     loading="lazy"
+                    decoding="async"
                   />
                 </span>
                 <span className="home-strip-caption">{photo.caption}</span>

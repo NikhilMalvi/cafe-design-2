@@ -3,14 +3,13 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 interface RevealProps {
   children: ReactNode;
   className?: string;
-  /** Delay in ms for restrained sibling staggers */
+  /** Delay in ms for smooth sibling staggers */
   delay?: number;
 }
 
 /**
- * Lightweight, GPU-only scroll reveal that runs once per element.
- * Stays immediately visible if prefers-reduced-motion is enabled or
- * IntersectionObserver is unavailable.
+ * Smooth GPU-only scroll reveal that runs once per element.
+ * Releases will-change after settling so static sections stay lightweight.
  */
 export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,8 +32,8 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
         }
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px -8px 0px',
+        threshold: 0.06,
+        rootMargin: '0px 0px -24px 0px',
       },
     );
 

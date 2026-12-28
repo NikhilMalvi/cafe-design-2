@@ -74,11 +74,11 @@
   --header-height: 72px;
   --phone-bar-height: 64px;
 
-  /* Motion — one curve across the site */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 160ms;
-  --duration-soft: 280ms;
-  --duration-enter: 360ms;
+  /* Motion — smooth expo-out deceleration curve across the site */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-soft: 320ms;
+  --duration-enter: 560ms;
 }
 
 @media (min-width: 768px) {

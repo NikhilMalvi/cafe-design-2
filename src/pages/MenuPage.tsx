@@ -126,6 +126,7 @@ export function MenuPage() {
                         : undefined
                     }
                     loading="lazy"
+                    decoding="async"
                   />
                 </Reveal>
 

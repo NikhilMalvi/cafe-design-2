@@ -120,6 +120,7 @@ export function Header({ menuOpen, onMenuOpenChange }: HeaderProps) {
         aria-modal="true"
         aria-label="Site navigation"
         aria-hidden={!menuOpen}
+        data-lenis-prevent
       >
         <div className="mobile-menu-top">
           <Link to="/" className="brand-link" onClick={() => onMenuOpenChange(false)}>

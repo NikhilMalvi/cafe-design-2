@@ -191,6 +191,7 @@ export function GalleryPage() {
                         height={photo.height}
                         style={{ aspectRatio: photo.displayRatio }}
                         loading="lazy"
+                        decoding="async"
                       />
                     </span>
                     <span className="gallery-caption">{photo.caption}</span>
@@ -225,6 +226,7 @@ export function GalleryPage() {
         aria-modal="true"
         aria-label={activePhoto ? `Photo viewer: ${activePhoto.caption}` : 'Photo viewer'}
         aria-hidden={!isOpen}
+        data-lenis-prevent
       >
         <div className="lightbox-top">
           <span className="lightbox-counter mono">
@@ -296,6 +298,7 @@ export function GalleryPage() {
                     width={thumb.width}
                     height={thumb.height}
                     loading="lazy"
+                    decoding="async"
                   />
                 </button>
               ))}

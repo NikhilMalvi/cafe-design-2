@@ -63,6 +63,7 @@ export function AboutPage() {
                 height={secondStory.photo.height}
                 className="about-split-photo"
                 loading="lazy"
+                decoding="async"
               />
             </figure>
           </div>
@@ -80,6 +81,7 @@ export function AboutPage() {
                 height={block.photo.height}
                 className="about-chapter-image"
                 loading="lazy"
+                decoding="async"
               />
             </figure>
             <div className="about-chapter-row">
@@ -112,6 +114,7 @@ export function AboutPage() {
                           height={craftPhoto.height}
                           className="about-founder-photo"
                           loading="lazy"
+                          decoding="async"
                         />
                       )}
                       <div className="about-founder-meta">

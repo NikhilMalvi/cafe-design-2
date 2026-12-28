@@ -249,6 +249,7 @@ export function ContactPage({ bookingRef }: ContactPageProps) {
                 height={cafe.about.locationPhoto.height}
                 className="contact-location-photo"
                 loading="lazy"
+                decoding="async"
               />
               <figcaption className="gallery-caption mono">{cafe.cityPlaceholder}</figcaption>
             </figure>
